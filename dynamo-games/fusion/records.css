@@ -1,0 +1,35 @@
+#records{position:relative;isolation:isolate;text-align:center;padding:clamp(58px,7vw,112px) 0;background:radial-gradient(ellipse 40% 55% at 50% 49%,#72360c3d,transparent)}
+#records:before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/stars.webp) center/cover;opacity:.55;mask-image:linear-gradient(transparent,#000 38%,#000 62%,transparent)}
+#records .overline{justify-content:center}
+#records .overline:after{content:"";width:39px;height:1px;background:var(--gold)}
+#records h2{margin:16px 0 12px}
+.record-lead{font-size:clamp(1rem,1.5vw,1.23rem);color:#d8dfeb;text-wrap:balance}
+.scoreboard{display:grid;grid-template-columns:1fr min(33vw,360px) 1fr;align-items:center;max-width:1030px;margin:32px auto}
+.world{position:relative;grid-area:1 / 2;isolation:isolate;background:radial-gradient(closest-side,#ff8a133b,transparent)}
+#records .prize{width:100%;height:auto;display:block;stroke:none;filter:drop-shadow(0 0 8px #ff953159)}
+.world-value{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;color:#ffd597;line-height:1.3}
+.world-value bdi,.record bdi{font-weight:800;font-size:clamp(2rem,3.6vw,4rem);letter-spacing:-.04em;line-height:1.25}
+.world-value bdi{font-size:clamp(2rem,4.6vw,4.65rem);color:#fff2ce;text-shadow:0 1px 20px #e99535a6}
+.world-value span{font-weight:700;font-size:clamp(.77rem,1.2vw,1.05rem)}
+.record{display:grid;justify-items:center;gap:10px;padding:20px 0;position:relative}
+.record:before{content:"";position:absolute;inset-inline:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#e8c69480,transparent)}
+.record h3{display:flex;align-items:center;gap:10px;font-size:clamp(1.15rem,1.75vw,1.6rem);letter-spacing:-.02em}
+#records h3 svg{width:1.09em;height:1.12em;stroke:none}
+#records #android svg{color:#73dea1;stroke:currentColor;width:1.26em}
+.record p{color:#c2cde2;font-size:clamp(.88rem,1.25vw,1.04rem);text-wrap:balance}
+.record p strong{display:block;color:var(--ink);font-size:1.07em}
+.record small{font-size:.8rem;color:#9eacc0}
+.record-status{font-weight:750;color:var(--gold);font-size:clamp(1.05rem,1.5vw,1.3rem);text-wrap:balance}
+.record-note{max-width:68ch;margin:12px auto 0;font-size:.94rem;line-height:1.75;color:var(--soft);text-wrap:pretty}
+.record-note a{white-space:nowrap;color:#f9f4eb;text-decoration:underline;text-underline-offset:4px}
+#records+#faq{border-top:1px solid var(--line)}
+@media(min-width:881px) and (max-width:1260px){header nav{margin:0;gap:1.55vw;font-size:.85rem}}
+@media(max-width:720px){
+  .scoreboard{grid-template-columns:1fr 1fr;gap:12px;margin:14px auto 28px}
+  .world{grid-area:1 / 1 / 2 / 3;width:min(77vw,290px);margin:auto}
+  .world-value bdi{font-size:clamp(2.25rem,11vw,3.45rem)}
+  .record{padding:18px 0 0;gap:8px;align-self:start}
+  .record h3{gap:6px}
+  .record p,.record small{font-size:.81rem}
+  .record-note{font-size:.875rem}
+}

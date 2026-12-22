@@ -15,8 +15,10 @@
 <link rel="preload" as="font" href="assets/manrope.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="space.css">
 <link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="records.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Fusion.io","genre":"Arcade","gamePlatform":["iOS","Android"],"url":"https://uxmankaxmi.github.io/dynamo-games/fusion/","publisher":{"@type":"Organization","name":"Dynamo Games"},"installUrl":"https://uxmankaxmi.github.io/dynamo-games/fusion/download","image":"https://uxmankaxmi.github.io/dynamo-games/fusion/assets/orbit.png"}</script>
 <script src="home.js" defer></script>
+<script src="records.js" defer></script>
 <script src="space.js" defer></script>
 <script src="trailer.js" defer></script>
 <script src="practice.js" defer></script>
@@ -34,6 +36,7 @@
     <nav>
       <a href="#play" data-t="how">How to play</a>
       <a href="#atoms" data-t="atoms">Atoms</a>
+      <a href="#records" data-record="nav">Records</a>
       <a href="#faq" data-t="faq">FAQ</a>
       <a href="support/" data-local data-t="help">Support</a>
     </nav>
@@ -57,7 +60,7 @@
         <a class="watch" href="assets/gameplay-en.mp4" data-movie aria-haspopup="dialog"><svg aria-hidden="true"><use href="#triangle"/></svg><span data-t="watch">Watch trailer</span></a>
       </div>
       <div class="platforms" dir="ltr">
-        <a href="https://apps.apple.com/app/apple-store/id1440195366?pt=119391171&amp;ct=fusion_web&amp;mt=8"><svg viewBox="0 0 32 36" aria-hidden="true"><path fill="currentColor" d="M24 0c.3 3-2.5 8.1-7.5 8.1C16 4.7 19.7.5 24 0ZM28.6 11.9c-6.4 4.2-4.8 11.4 1.4 13.9-1.3 3.9-4.9 9.7-8 9.7-2.7 0-3.4-1.7-6.4-1.7-2.8 0-4 1.7-6.2 1.7C5.4 35.5 0 26.4 0 19.6 0 13 4.4 8.7 9.4 8.7c2.3 0 4.3 1.6 6.4 1.6 2 0 4-1.8 7-1.8 1.6 0 4.3.6 5.8 3.4Z"/></svg> App Store</a>
+        <a href="https://apps.apple.com/app/apple-store/id1440195366?pt=119391171&amp;ct=fusion_web&amp;mt=8"><svg viewBox="0 0 32 36" aria-hidden="true"><path id="apple-mark" fill="currentColor" d="M24 0c.3 3-2.5 8.1-7.5 8.1C16 4.7 19.7.5 24 0ZM28.6 11.9c-6.4 4.2-4.8 11.4 1.4 13.9-1.3 3.9-4.9 9.7-8 9.7-2.7 0-3.4-1.7-6.4-1.7-2.8 0-4 1.7-6.2 1.7C5.4 35.5 0 26.4 0 19.6 0 13 4.4 8.7 9.4 8.7c2.3 0 4.3 1.6 6.4 1.6 2 0 4-1.8 7-1.8 1.6 0 4.3.6 5.8 3.4Z"/></svg> App Store</a>
         <a href="https://play.google.com/store/apps/details?id=com.dynamogames.fusion&amp;utm_source=uxmankaxmi.github.io&amp;utm_medium=referral&amp;utm_campaign=fusion_web&amp;referrer=utm_source%3Duxmankaxmi.github.io%26utm_medium%3Dreferral%26utm_campaign%3Dfusion_web"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M1 1L18 18 1 35Z" fill="#38baf7"/><path d="M1 1Q2 0 4 1L24 12 18 18Z" fill="#40d990"/><path d="M1 35Q2 36 4 35L24 24 18 18Z" fill="#ff5058"/><path d="M18 18L24 12 31 16Q33 18 31 20L24 24Z" fill="#ffcb40"/></svg> Google Play</a>
       </div>
     </div>
@@ -108,6 +111,55 @@
   </div>
 </section>
 
+<section id="records" aria-labelledby="records-title">
+  <div class="wrap">
+    <div class="overline" data-record="mode">Arcade</div>
+    <h2 id="records-title" data-record="title">World Records</h2>
+    <p class="record-lead" data-record="lead">How many hits can you land before your first miss?</p>
+    <div class="scoreboard" aria-live="polite">
+      <div class="world">
+        <svg class="prize" viewBox="0 0 300 210" aria-hidden="true">
+          <defs>
+            <linearGradient id="cup" x2="1" y2=".24">
+              <stop stop-color="#e97b20"/><stop offset=".21" stop-color="#fff5c2"/><stop offset=".42" stop-color="#ffcf72"/>
+              <stop offset=".76" stop-color="#e77b26"/><stop offset=".95" stop-color="#ffda8b"/><stop offset="1" stop-color="#fff8ce"/>
+            </linearGradient>
+            <path id="spark" fill="#fff3d8" d="M0-12Q1-1 11 0Q1 1 0 12Q-1 1-11 0Q-1-1 0-12"/>
+          </defs>
+          <g fill="none" stroke="url(#cup)">
+            <circle cx="150" cy="105" r="91" stroke-opacity=".52"/>
+            <circle cx="150" cy="105" r="96" stroke-opacity=".25" stroke-dasharray="1 5"/>
+            <ellipse cx="150" cy="105" rx="141" ry="39" transform="rotate(-21 150 105)" stroke-opacity=".7"/>
+            <ellipse cx="150" cy="105" rx="126" ry="45" transform="rotate(28 150 105)" stroke-opacity=".28"/>
+          </g>
+          <circle fill="#fff2d1" cx="52" cy="168" r="3.5"/><circle fill="#ffc486" cx="260" cy="47" r="3"/>
+          <use href="#spark" x="82" y="44"/><use href="#spark" x="225" y="157"/>
+          <g class="cup">
+            <path d="M119 69H94Q95 105 134 108M181 69H206Q205 105 166 108" fill="none" stroke="url(#cup)" stroke-width="7"/>
+            <path fill="url(#cup)" d="M112 58H188Q186 111 157 120V137L174 147H126L143 137V120Q114 111 112 58ZM120 151H180V159H120Z"/>
+            <path d="M112 58H188M120 152H180" stroke="#ffefbb" stroke-width="3"/>
+            <path d="m150 71 5.2 11.3 12.4 1.5-9.2 8.5 2.1 12.2L150 98.4l-10.5 6.1 2.1-12.2-9.2-8.5 12.4-1.5Z" fill="#78320e"/>
+            <use href="#spark" x="185" y="58"/>
+          </g>
+        </svg>
+        <div class="world-value" hidden><bdi></bdi><span data-record="world">World best</span></div>
+      </div>
+      <div class="record" id="android">
+        <h3><svg viewBox="0 0 30 24" aria-hidden="true"><path stroke-width="2" d="m6 2 4 6m14-6-4 6"/>
+          <path fill="currentColor" stroke="none" d="M1 21a14 14 0 0 1 28 0Z"/>
+          <circle fill="#070b11" stroke="none" cx="8.6" cy="15" r="1.5"/><circle fill="#070b11" stroke="none" cx="21.4" cy="15" r="1.5"/></svg>Android</h3>
+        <bdi hidden></bdi><p data-record="waiting">Awaiting first score</p><small hidden></small>
+      </div>
+      <div class="record" id="ios">
+        <h3><svg viewBox="0 0 32 36" aria-hidden="true"><use href="#apple-mark"/></svg>iOS</h3>
+        <bdi hidden></bdi><p data-record="waiting">Awaiting first score</p><small hidden></small>
+      </div>
+    </div>
+    <p class="record-status" role="status" data-record="pending">Scoring opens with a future game update.</p>
+    <p class="record-note"><span data-record="note">We show the highest Arcade scores and estimated player counts from Gameplay reports. Only runs with at least one hit count. The in-game leaderboards are separate.</span> <a href="privacy/#world-records" data-record="privacy">How it works</a></p>
+  </div>
+</section>
+
 <section id="faq" class="wrap">
   <div><div class="overline" data-t="help">Support</div><h2 data-t="questions">Common questions</h2>
   <a href="support/" data-local class="text-link"><span data-t="support">Get help</span> <span aria-hidden="true">↗</span></a></div>
@@ -125,6 +177,7 @@
 <footer class="wrap">
   <a dir="ltr" href="https://uxmankaxmi.github.io/dynamo-games/">© Dynamo Games</a>
   <a href="support/" data-local data-t="help">Support</a>
+  <a href="#records" data-record="title">World Records</a>
   <a href="privacy/" data-t="privacy">Privacy &amp; deletion</a>
 </footer>
 <dialog id="cinema" aria-label="Gameplay trailer">
