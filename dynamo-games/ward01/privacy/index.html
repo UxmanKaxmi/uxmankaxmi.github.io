@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ward 01 Privacy Policy | Dynamo Games</title>
-<meta name="description" content="How Ward 01 handles progress, ads, purchases and test reports. Manage your choices or ask Dynamo Games to delete data.">
+<meta name="description" content="How Ward 01 handles progress, ads, purchases and optional game data. Manage your choices or ask Dynamo Games to delete data.">
 <link rel="canonical" href="https://uxmankaxmi.github.io/dynamo-games/ward01/privacy/">
 <link rel="icon" href="../assets/icon.png">
 <meta name="theme-color" content="#071416">
@@ -34,6 +34,7 @@ Updated <time datetime="2026-12-22">22 December 2026</time>
 <ul>
 <li>Open <strong>Settings → Store / Privacy</strong> in the game. Use <strong>Ad Choices</strong> when available to review or change regional consent.</li>
 <li>On iPhone or iPad, manage tracking under Settings → Privacy &amp; Security → Tracking. On Android, manage or delete the advertising ID in the device’s privacy settings. You can keep playing if you decline tracking.</li>
+<li>In build 46, choose <strong>Game Data</strong> in Store / Privacy to start or stop sharing gameplay. You can say no and keep playing. Your answer is saved on this device.</li>
 <li>In TestFlight, use <strong>Block Test Reports</strong> in Store / Privacy to stop optional game and crash reports. You can turn them back on there.</li>
 <li><a href="#deletion">Ask about your data or request deletion</a>.</li>
 </ul></aside>
@@ -48,9 +49,15 @@ Updated <time datetime="2026-12-22">22 December 2026</time>
 <p>In versions with Game News, you can turn <strong>Reminders</strong> and <strong>Game News</strong> on or off separately in Settings. Both start off. Your device schedules reminders locally after at least a week away. Enabling reminders alone does not subscribe you to news.</p>
 <p>If you enable Game News, Google’s Firebase Cloud Messaging uses an app installation identifier and a registration token to deliver updates about new rooms. Apple’s push service helps deliver these updates on iOS. You can also disable all notifications in your phone’s settings.</p>
 <p>If you share a result, you choose the recipient or app. The receiving service handles the content you send.</p>
+<h2>Game data</h2>
+<p>Apple and Google give us store reports about downloads, sales, activity and crashes. Their reporting depends on the platform and your device settings. You don’t need to answer a question in Ward 01 for these reports.</p>
+<p>In build 46 on Android, gameplay reporting can start automatically in the United States when our privacy checks allow it. The game checks on your phone that the SIM and current network both indicate the US and that you aren’t roaming. It doesn’t need your phone number, SIM identifier or GPS location for this check. Your saved refusal takes priority.</p>
+<p>On iPhone and iPad, and on Android when the game can’t confirm automatic reporting is allowed, we ask once during a break in play if a choice is available. Reports stay off until you choose <strong>Share Data</strong>. If a privacy check fails or your settings block reporting, we keep it off.</p>
+<p>When gameplay reporting is on, we use <a href="https://www.gameanalytics.com/trust">GameAnalytics</a> and <a href="https://firebase.google.com/support/privacy">Google Analytics for Firebase</a> to see which rooms are too hard and where players stop playing. Both services receive information about sessions, screens, room starts, results and retries, characters, lives, ads, purchases and game errors. Purchase events can include the item, price, currency and result. We don’t receive payment card details.</p>
+<p>These reports can include a device or installation identifier, a game analytics identifier, device model, system and app versions, language, and approximate region derived from your IP address. The services can associate events with the same installation. We use this information to improve the game and understand which features players use. The game data choice is separate from permission for ads, tracking, notifications and crash reports.</p>
+<p>Choose <strong>No Thanks</strong> to keep optional gameplay reporting off. To stop future reports, including automatic reports, choose <strong>Settings → Store / Privacy → Game Data → Stop Sharing</strong>. This won’t change your progress or purchases. To ask about data already sent, see <a href="#deletion">access and deletion</a> below.</p>
 <h2>Test versions</h2>
-<p>Build 40 on TestFlight uses sample ads and Apple test purchases. Subject to the privacy check and your report setting, GameAnalytics receives game events such as room starts, retries, completions and test purchase outcomes. Sentry receives diagnostic messages, crash details and test checkout outcomes. Reports may include a device or installation identifier, IP address, device model, operating system and app version. We use them to diagnose problems and check gameplay. Test events don’t include payment details or store receipts.</p>
-<p>Older development tests could also use Firebase Analytics. Test reporting is disabled in the public version. These choices are separate from the diagnostics that Apple or Google may handle through their own testing programs. Learn more about <a href="https://www.gameanalytics.com/trust">GameAnalytics</a>, <a href="https://sentry.io/privacy/">Sentry</a> and <a href="https://firebase.google.com/support/privacy">Firebase</a>.</p>
+<p>TestFlight uses sample ads and Apple test purchases. If allowed, separate test diagnostics use <a href="https://sentry.io/privacy/">Sentry</a> for crash details, recent actions, device information and test checkout results. Earlier test builds used different reporting settings. Where available, <strong>Block Test Reports</strong> stops optional test reporting. Platform testing tools have their own diagnostic settings.</p>
 <h2>Support and retention</h2>
 <p>If you contact us, we use your email address and the details you send to respond and investigate. We keep correspondence only as long as needed to handle the request, resolve disputes and meet applicable legal obligations. Providers may process information in other countries and apply their own retention periods. We limit access to support and diagnostic information to people who need it for those purposes.</p>
 <section id="deletion" aria-labelledby="delete-heading"><h2 id="delete-heading">Request access, correction or deletion</h2>
