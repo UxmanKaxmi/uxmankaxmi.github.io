@@ -173,7 +173,6 @@ footer a:first-child{margin-inline-end:auto}
   footer{font-size:.8rem;gap:8px 18px;justify-content:center}
   footer a:first-child{margin:0}
   .closing{padding:45px 16px 100px}
-  .close{position:fixed;inset-inline-end:12px;top:12px}
   #practice{width:min(92vw,49svh,420px)}
 }
 @media(max-width:460px){
@@ -183,7 +182,6 @@ footer a:first-child{margin-inline-end:auto}
   .actions{gap:12px}
   :lang(es) .buttons{gap:7px}
   :lang(es) .buttons :is(.watch,.primary){font-size:.85rem;padding-inline:11px;gap:6px}
-  .close{position:absolute;inset-inline-end:0;top:-53px}
   #practice{width:min(90vw,46svh)}
 }
 @media(max-width:365px){
@@ -199,7 +197,6 @@ footer a:first-child{margin-inline-end:auto}
   #launch{grid-row:1/3;grid-column:2}
   .prompt{font-size:.8rem}
   .scorebar{flex-direction:column;justify-content:center}
-  .close{position:fixed;inset-inline-end:10px;top:10px}
 }
 #launch{container-type:inline-size}
 #signal{font-size:clamp(.82rem,5.25cqw,1.35rem);line-height:1.32;text-wrap:balance}

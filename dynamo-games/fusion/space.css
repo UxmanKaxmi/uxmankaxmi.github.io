@@ -46,11 +46,8 @@ dialog::backdrop{background:#010307ed;backdrop-filter:blur(12px)}
 .close svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .close:hover{border-color:white}
 @media(max-width:760px),(max-height:540px){
-  .close{position:fixed;inset-inline-end:12px;top:12px}
+  .close{position:fixed;inset-inline-end:12px;top:max(12px,env(safe-area-inset-top))}
   #cinema video{height:77svh;width:min(94vw,30.2svh)}
-}
-@media(max-width:460px) and (min-height:541px){
-  #cinema .close{position:absolute;inset-inline-end:0;top:-53px}
 }
 /* Leave room below the trailer for controls. The captions are in the video. */
 @media(max-height:540px){#cinema video{width:27svh}}
