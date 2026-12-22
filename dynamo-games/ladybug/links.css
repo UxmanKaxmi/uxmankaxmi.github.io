@@ -1,0 +1,41 @@
+/* Ladybug store chooser, sharing the main garden theme. */
+.foot div{flex-wrap:wrap;justify-content:center;row-gap:12px}
+.download{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.download .mast{height:76px}
+.back{color:var(--sun);font-weight:bold}
+.back:hover{text-decoration:underline}
+.download main{flex:1}
+.download .hero::before{background-size:cover;background-position:center 25%}
+.download .hero::after{background:linear-gradient(115deg,#042c21ef 3%,#0c3b24a5 51%,#12491e59 75%,#052718ab)}
+.download main{display:grid;align-items:center}
+.chooser{max-width:930px;display:flex;align-items:center;justify-content:space-between;gap:46px;padding:52px 0;text-align:center}
+.chooser .intro{display:flex;flex-direction:column;align-items:center}
+.chooser .bug{width:clamp(135px,21vh,224px);transform:rotate(-14deg);filter:drop-shadow(0 12px 9px #071e1a75);margin:0 0 -8px}
+.chooser .intro h1{font-size:clamp(80px,8.4vw,108px);margin:0}
+.chooser .intro p{margin:28px auto 20px;font-size:20px}
+.chooser .stores{justify-content:center}
+.options{width:100%}
+.copy-link:not([hidden]){display:inline-flex;align-items:center;gap:9px;font-weight:bold;min-height:44px;margin-top:10px;color:var(--sun);text-shadow:0 2px 3px #122b17}
+.copy-link:hover span,.manual{text-decoration:underline}
+.manual:not([hidden]){display:block;overflow-wrap:anywhere;margin:18px auto 0;color:var(--paper);max-width:32ch}
+.scanbox{border-radius:32px;background:var(--paper);color:var(--pine);width:clamp(263px,29vw,328px);padding:25px;box-shadow:0 6px 0 #e0ac43,0 15px 34px #071c19a1}
+.scanbox h2{font-size:clamp(31px,3vw,40px)}
+.scan{display:block;font-weight:bold;font-size:16px}
+.scan img{width:100%;margin:18px auto;border-radius:12px;image-rendering:pixelated}
+@media(max-width:850px){.chooser{gap:22px}}
+@media(max-width:740px){
+ .download .mast{height:66px}
+ .chooser{flex-direction:column;gap:28px;padding:26px 0 44px}
+ .chooser .intro{width:100%}
+ .chooser .bug{width:clamp(115px,20vh,166px)}
+ .chooser .intro h1{font-size:min(17vw,78px)}
+ .chooser .intro p{font-size:17px;margin:22px auto 16px}
+ .options{order:3}
+ .scanbox{width:min(236px,80vw);padding:18px;border-radius:24px}
+ .scanbox h2{font-size:28px}.scan img{margin:12px 0}
+}
+@media(max-width:520px){
+ /* Keep the rotated comparison backdrop within the mobile page width. */
+ .home .then-now:before{inset-inline:6%}
+}
+@media(max-width:380px){.back{font-size:14px}}
