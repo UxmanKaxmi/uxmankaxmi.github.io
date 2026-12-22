@@ -3,8 +3,8 @@ const translations = {
     help: 'Ayuda', game: 'Juego', privacy: 'Privacidad y eliminación de datos',
     by: 'Un juego de Dynamo Games', tap: 'Un toque.', timing: 'El momento justo.',
     intro: 'Sigue el movimiento del átomo. Toca justo antes de que cruce tu trayectoria para disparar.',
-    store: 'Ver en el App Store', how: 'Cómo jugar',
-    availability: 'La versión actual está disponible para iPhone y iPad. La actualización para Android está en desarrollo.',
+    store: 'Descargar Fusion.io', how: 'Cómo jugar',
+    availability: 'Disponible para iPhone, iPad y Android.',
     preview: 'Próxima actualización', ahead: 'Un vistazo a Fusion.io',
     shot: 'Apunta al centro', shotText: 'Cada acierto suma un punto. Da en el centro dorado para lograr un tiro perfecto y encadena aciertos.',
     five: 'Acierta cinco veces seguidas', fiveText: 'Prueba una ruta nueva cada día. Si fallas, puedes repetir el reto diario tantas veces como quieras.',
@@ -20,8 +20,8 @@ const translations = {
     help: 'الدعم', game: 'اللعبة', privacy: 'الخصوصية وحذف البيانات',
     by: 'لعبة من Dynamo Games', tap: 'لمسة واحدة.', timing: 'في الوقت المناسب.',
     intro: 'راقب حركة الذرة. اضغط قبل أن تعبر مسارك بلحظة لتطلق ذرتك.',
-    store: 'عرض على App Store', how: 'طريقة اللعب',
-    availability: 'الإصدار الحالي متاح على iPhone وiPad. تحديث Android قيد التطوير.',
+    store: 'تنزيل Fusion.io', how: 'طريقة اللعب',
+    availability: 'متاحة على آيفون وآيباد وأجهزة أندرويد.',
     preview: 'نظرة على التحديث القادم', ahead: 'اكتشف جديد Fusion.io',
     shot: 'صوّب نحو المركز', shotText: 'تحصل على نقطة لكل إصابة. أصب المركز الذهبي لتحقق إصابة مثالية وواصل سلسلة إصاباتك.',
     five: 'حقق خمس إصابات متتالية', fiveText: 'جرّب مسارًا جديدًا كل يوم. إذا أخطأت، يمكنك إعادة التحدي اليومي كما تشاء.',
@@ -49,6 +49,6 @@ if (lang !== 'en') {
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
   document.querySelectorAll('[data-i]').forEach(el => { el.textContent = translations[lang][el.dataset.i] })
   document.querySelectorAll('[data-shot]').forEach(el => { el.src = 'assets/' + lang + '-' + el.dataset.shot + '.jpg' })
-  document.querySelectorAll('[data-local]').forEach(el => { el.href += '?lang=' + lang })
+  document.querySelectorAll('[data-local]').forEach(el => { const link = new URL(el.href); link.searchParams.set('lang', lang); el.href = link.href })
   document.title = document.querySelector('.support') ? translations[lang].title + ' • Dynamo Games' : 'Fusion.io • ' + translations[lang].timing
 }
