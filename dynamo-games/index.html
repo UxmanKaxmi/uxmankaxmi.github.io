@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dynamo Games | Ladybug Adventures &amp; Fusion.io</title>
-<meta name="description" content="Explore two mobile games from Dynamo Games. Guide a ladybug through garden mazes or time your shot in Fusion.io.">
+<title>Dynamo Games | Mobile games for iPhone, iPad and Android</title>
+<meta name="description" content="Explore mobile games from Dynamo Games. Dodge a ghost in Ward 01, guide a ladybug through garden mazes or time your shot in Fusion.io.">
 <link rel="canonical" href="https://uxmankaxmi.github.io/dynamo-games/">
 <style>
 *{box-sizing:border-box}
@@ -15,15 +15,17 @@ header strong{display:flex;align-items:center;gap:10px;font-size:21px;letter-spa
 strong:before{content:'D';display:grid;place-items:center;width:36px;height:36px;border-radius:11px;color:white;background:#273be2;font:bold italic 26px Arial}
 a{color:inherit;text-underline-offset:4px}
 h1{font-size:clamp(44px,6vw,78px);line-height:1.1;letter-spacing:-.065em;margin:.65em 0 .45em}
-section{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-section a{text-decoration:none;position:relative;isolation:isolate;overflow:hidden;border-radius:28px;color:white;padding:clamp(22px,3vw,40px);background:#080c15 radial-gradient(ellipse at 58% 28%,#28354a,transparent 65%)}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px}
+section a{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;position:relative;isolation:isolate;overflow:hidden;border-radius:28px;color:white;padding:clamp(22px,2.3vw,32px);background:#080c15 radial-gradient(ellipse at 58% 28%,#28354a,transparent 65%)}
 section a:first-child{background:linear-gradient(#102d2611 0%,#0b352ded 55%,#072c24 80%),url(ladybug/assets/garden.webp) center top/cover}
 img{display:block;width:100%;height:clamp(210px,22vw,290px);object-fit:contain;transition:transform .3s}
-a:first-child img{width:66%;margin:auto;filter:drop-shadow(0 14px 14px #00190466)}
-h2{font-size:clamp(28px,3.3vw,44px);line-height:1.1;letter-spacing:-.045em;margin:22px 0 10px}
+a:first-child img{width:82%;margin-inline:auto;filter:drop-shadow(0 14px 14px #00190466)}
+h2{font-size:clamp(26px,2.4vw,32px);line-height:1.1;letter-spacing:-.045em;margin:22px 0 10px}
 p{margin:0 0 26px;color:#ffffffdf;max-width:34ch;min-height:3em}
-span{display:inline-block;padding:13px 22px;border-radius:30px;color:#092826;background:#ffdc7b;font-weight:700}
+span{display:inline-block;margin-top:auto;padding:13px 22px;border-radius:30px;color:#092826;background:#ffdc7b;font-weight:700}
 a+a span{background:#f1edff}
+.game{background:#051316 radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--tint) 23%,#031012),transparent 62%)}
+.game span{background:var(--tint)}
 footer{border:0;font-size:14px}
 @media(prefers-reduced-motion:no-preference){section a:is(:hover,:focus-visible) img{transform:scale(1.05)}}
 @media(max-width:750px){section{grid-template-columns:1fr}header{font-size:15px}img{height:180px}p{min-height:0}}
@@ -35,6 +37,12 @@ footer{border:0;font-size:14px}
 <section aria-label="Mobile games">
 <a href="ladybug/"><img src="ladybug/assets/ruby.webp" alt=""><h2>Ladybug Adventures</h2><p>Guide Ruby through 30 garden mazes. Collect every coin and dodge the thorns.</p><span>Explore the gardens →</span></a>
 <a href="fusion/"><img src="fusion/assets/orbit.png" alt=""><h2>Fusion.io</h2><p>Watch the orbit. Tap at just the right moment to hit the moving atom.</p><span>Explore Fusion.io →</span></a>
+<!-- game:ward01 -->
+<a href="ward01/" class="game" style="--tint:#8ef9cf">
+<img src="ward01/assets/visitor.png" alt=""><h2>Ward 01</h2>
+<p>Freeze the ghost with your flashlight. Find the key and escape through the green door.</p><span>Explore Ward 01 →</span></a>
+<!-- /game:ward01 -->
+<!-- Add games here -->
 </section></main>
 <footer>© Dynamo Games</footer>
 </body></html>
