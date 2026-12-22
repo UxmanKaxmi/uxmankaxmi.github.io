@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 696 198" role="img" aria-label="Ward 01">
+<defs>
+  <linearGradient id="paint" x2="0" y2="1"><stop stop-color="#fffbe5"/><stop offset=".6" stop-color="#f7f2d8"/><stop offset="1" stop-color="#b6c7bb"/></linearGradient>
+  <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff8064"/><stop offset=".4" stop-color="#ff4935"/><stop offset="1" stop-color="#ce2823"/></linearGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".30 .62" numOctaves="3" seed="41"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  13 0 0 0 -4"/>
+  </filter>
+  <mask id="scratch"><rect width="696" height="198" fill="white" filter="url(#grain)"/>
+    <path stroke="#000" stroke-width="1.2" d="M0 70l50 2m-20 6l115 -7M87 132l124 -8m57 47l102 -4m9 -120l49 -1m56 32l117 -11m-79 69l69 -4m43 -19l40 -3M318 5l-34 63M13 151l82 -12"/>
+    <path fill="#000" d="M0 165l70 -4 -70 7M60 4l7 27 -4 -27M242 188l14 -37 -10 37M399 5l-1 22 4 -22M670 170l25 -6 -2 5M504 105l48 -10 -47 6M303 115l39 -5 -49 1"/>
+  </mask>
+</defs>
+<g mask="url(#scratch)" fill-rule="evenodd">
+ <g fill="url(#paint)">
+  <path d="M5 8H45L50 126 65 8H99L114 126 119 8H158L140 190H94L82 100 70 190H24Z"/>
+  <path d="M152 190L181 8H239L267 190H226L223 158H196L192 190ZM200 124H219L210 49Z"/>
+  <path d="M277 190V8H359L376 26V91L361 106 378 190H337L323 116H316V190ZM316 43V82H332L337 77V48L332 43Z"/>
+  <path d="M389 8H469L491 30V168L469 190H389ZM429 44V154H444L451 147V51L444 44Z"/>
+ </g>
+ <g fill="url(#red)">
+  <path d="M526 27L546 7H608L627 27V171L608 191H546L526 171ZM566 47V150L571 156H582L587 150V47L582 42H571Z"/>
+  <path d="M638 30L663 8H690V190H651V57L638 62Z"/>
+ </g>
+</g></svg>

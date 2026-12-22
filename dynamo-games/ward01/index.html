@@ -18,6 +18,8 @@
 <link rel="icon" href="./assets/icon.png">
 <link rel="stylesheet" href="./../shared/game.css?v=2">
 <script defer src="./../shared/stores.js"></script>
+<link rel="stylesheet" href="assets/home.css">
+<script defer src="assets/home.js"></script>
 </head>
 <body class="home">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -27,17 +29,22 @@
 </defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap">
-<a class="brand" href="./../"><span aria-hidden="true">D</span>Dynamo Games</a>
-<nav aria-label="Main"><a href="./#gameplay">Gameplay</a><a href="./support/">Support</a><a class="action" href="download/">Get the game <span aria-hidden="true">↗</span></a></nav>
+<a class="badge" href="./" aria-label="Ward 01 home"><img src="assets/icon.png" width="43" height="43" alt="">WARD <b>01</b></a>
+<nav aria-label="Main"><a href="#rooms">Explore rooms</a><a href="#gameplay">How to play</a><a href="support/">Support</a>
+<button id="sound" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
+<a class="action" href="download/">Get the game <span aria-hidden="true">↗</span></a></nav>
 </div></header>
 <main id="main">
 <section class="hero" aria-labelledby="game-name">
-<img class="cover" src="./assets/encounter.jpg" alt="" fetchpriority="high">
+<div class="poster" aria-hidden="true">
+<img src="assets/encounter.jpg" alt="" fetchpriority="high">
+<div class="beamlit"></div><div class="dust"></div>
+</div>
 <div class="wrap stage">
 <div class="copy">
-<div class="label"><i></i>Stealth &nbsp;/&nbsp; 18 rooms</div>
-<h1 id="game-name">Ward <b>01</b></h1>
-<p class="lead">Hold the ghost in your flashlight beam. Reach the green door before it catches you.</p>
+<div class="label"><svg width="63" height="22" viewBox="0 0 63 22" aria-hidden="true"><path d="M0 12H14L18 8L23 15L29 1L34 21L39 8L42 12H63"/></svg>STEALTH &nbsp; / &nbsp; 18 ROOMS</div>
+<h1 id="game-name"><img src="assets/wordmark.svg" width="696" height="198" alt="Ward 01"></h1>
+<p class="lead">Freeze the ghost with your flashlight.<br>Make a break for the green door.</p>
 <div class="options"><div class="choices">
 <div class="stores"><a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.dynamogames.ward01&amp;utm_source=uxmankaxmi.github.io&amp;utm_medium=referral&amp;utm_campaign=ward01_web&amp;referrer=utm_source%3Duxmankaxmi.github.io%26utm_medium%3Dreferral%26utm_campaign%3Dward01_web"><svg aria-hidden="true" viewBox="0 0 32 36"><use href="#android"/></svg><span><small>Pre-register on</small>Google Play</span></a>
 <span class="store" data-pending="ios"><svg aria-hidden="true" viewBox="0 0 32 36"><use href="#ios"/></svg><span><small>Coming soon to the</small>App Store</span></span></div>
@@ -51,12 +58,39 @@
 <span>Scan with your phone</span>
 </a>
 
-</div></div>
+</div>
+</div>
+<a class="watch" href="assets/gameplay.mp4" data-trailer aria-haspopup="dialog"><i aria-hidden="true"></i>Watch trailer <span>0:20</span></a>
+</div>
+<a class="down" href="#rooms" aria-label="Explore the first six rooms"><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M3 3L20 15L37 3"/></svg></a>
+</section>
 
+<section id="rooms" aria-labelledby="rooms-title"><div class="wrap">
+<div class="row">
+<div><div class="label">Rooms 01 – 06 &nbsp; / &nbsp; 18</div>
+<h2 id="rooms-title">The first <em>shift.</em></h2></div>
+<div class="arrows" hidden><button type="button" aria-label="Previous room">←</button><button type="button" aria-label="Next room">→</button></div>
+</div>
+<div class="feed">
+<svg viewBox="0 4 1024 285" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="assets/wards.webp" width="1024" height="1536"/></svg>
+<div class="rec" aria-hidden="true"><i></i> CAM &nbsp;<span>01</span></div>
+<div class="brackets" aria-hidden="true"></div>
+<div class="log" aria-live="polite" aria-atomic="true"><h3>Isolation</h3><p>“We found his flashlight in the drain.”</p></div>
+</div>
+<div class="channels" role="group" aria-label="Choose a room" hidden>
+<button aria-pressed="true" data-y="4" data-h="285" data-note="We found his flashlight in the drain."><span>01</span>Isolation</button>
+<button aria-pressed="false" data-y="297" data-h="221" data-note="It was still switched on."><span>02</span>Hydrotherapy</button>
+<button aria-pressed="false" data-y="526" data-h="260" data-note="Someone was holding it from below."><span>03</span>The Theatre</button>
+<button aria-pressed="false" data-y="794" data-h="232" data-note="I can hear him through the glass."><span>04</span>Glass Lab</button>
+<button aria-pressed="false" data-y="1034" data-h="236" data-note="The vents breathe when he does."><span>05</span>Boiler Room</button>
+<button aria-pressed="false" data-y="1278" data-h="254" data-note="The last drawer has my name on it."><span>06</span>Morgue</button>
+</div>
 </div></section>
-<section class="wrap gallery" id="gameplay" aria-labelledby="gallery-heading">
-<div class="row"><div><div class="label">Gameplay</div><h2 id="gallery-heading">Inside the ward</h2></div>
-<a class="guide" href="support/#guide">How to play <span aria-hidden="true">→</span></a></div>
+
+<section class="lesson" id="gameplay" aria-labelledby="rules-title"><div class="wrap">
+<div class="label">How to play</div>
+<h2 id="rules-title">Keep it in <em>the light.</em></h2>
+<p class="controls">Move with your left thumb. Aim with your right. <br>Lift your right thumb to hold the beam steady.</p>
 <div class="shots">
 <article>
 <img src="assets/01-freeze.jpg" alt="The flashlight freezes the ghost in a blue glow near the key." loading="lazy">
@@ -71,9 +105,20 @@
 <h3><span>03</span>Risk the detour</h3><p>You only keep a tape if you escape. Collect all six in a shift to hear the recording.</p>
 </article>
 </div>
-</section>
-
+<a class="guide" href="support/#guide">Read the field guide <span>→</span></a>
+</div></section>
+<section class="escape" aria-labelledby="exit-title"><div class="wrap">
+<div class="label">Three shifts &nbsp; / &nbsp; 18 rooms</div>
+<h2 id="exit-title">Can you<br><em>get out?</em></h2>
+<a class="exit" href="download/">Get Ward 01 <span aria-hidden="true">↗</span></a>
+<a class="replay" data-trailer href="assets/gameplay.mp4" aria-haspopup="dialog">Watch trailer</a>
+</div></section>
 </main>
+<audio id="night" src="assets/night.m4a" preload="none" loop></audio>
+<dialog id="player" aria-label="Ward 01 media viewer">
+<button class="close" aria-label="Close viewer" autofocus>×</button>
+<div id="screen"></div>
+</dialog>
 <footer><div class="wrap">
 <a class="by" href="./../">© Dynamo Games</a><a href="./support/">Support</a><a href="./privacy/">Privacy policy</a>
 </div></footer>
