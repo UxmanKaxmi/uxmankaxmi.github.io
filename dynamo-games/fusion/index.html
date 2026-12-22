@@ -1,46 +1,146 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fusion.io • One-tap timing game by Dynamo Games</title>
-<meta name="description" content="Time your shot to hit a moving atom in Fusion.io. See the next update’s perfect shots, daily challenge and unlockable atoms.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fusion.io • One-tap arcade game by Dynamo Games</title>
+<meta name="description" content="Play a round of Fusion.io in your browser, watch the gameplay trailer and get the game for iPhone, iPad or Android.">
 <link rel="canonical" href="https://uxmankaxmi.github.io/dynamo-games/fusion/">
 <meta property="og:title" content="Fusion.io • One tap. Perfect timing.">
-<meta property="og:description" content="Watch the atom, time your shot and keep your streak alive.">
+<meta property="og:description" content="Can you hit the moving atom? Try a shot and watch the gameplay trailer.">
 <meta property="og:image" content="https://uxmankaxmi.github.io/dynamo-games/fusion/assets/orbit.png">
 <meta property="og:url" content="https://uxmankaxmi.github.io/dynamo-games/fusion/">
-<link rel="icon" href="assets/eclipse.png"><link rel="stylesheet" href="fusion.css">
+<meta name="theme-color" content="#04060b">
+<link rel="icon" href="assets/eclipse.png">
+<link rel="preload" as="font" href="assets/manrope.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="space.css">
+<link rel="stylesheet" href="home.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Fusion.io","genre":"Arcade","gamePlatform":["iOS","Android"],"url":"https://uxmankaxmi.github.io/dynamo-games/fusion/","publisher":{"@type":"Organization","name":"Dynamo Games"},"installUrl":"https://uxmankaxmi.github.io/dynamo-games/fusion/download","image":"https://uxmankaxmi.github.io/dynamo-games/fusion/assets/orbit.png"}</script>
-<script src="lang.js?v=download1" defer></script>
+<script src="home.js" defer></script>
+<script src="space.js" defer></script>
+<script src="trailer.js" defer></script>
+<script src="practice.js" defer></script>
 </head>
 <body>
-<header><a class="brand" href="./" dir="ltr" data-local><img src="assets/eclipse.png" width="40" height="40" alt="">FUSION.IO</a>
-<nav><a href="support/" data-local data-i="help">Support</a><label><select aria-label="Language" dir="ltr"><option value="en">English</option><option value="es">Español</option><option value="ar">العربية</option></select></label></nav></header>
-<main>
-<section class="hero">
-<div class="space" aria-hidden="true"></div>
-<div class="intro">
-<p class="label" data-i="by">A game by Dynamo Games</p>
-<h1><span data-i="tap">One tap.</span><em data-i="timing">Perfect timing.</em></h1>
-<p class="lead" data-i="intro">Watch the moving atom. Tap just before it crosses your path to launch your shot.</p>
-<div class="buttons"><a class="button" href="go/?from=site" data-i="store" data-local>Download Fusion.io</a>
-<a href="#play" class="more"><span data-i="how">How to play</span> ↓</a></div>
-<p class="availability" data-i="availability">Available on iPhone, iPad and Android.</p>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="triangle" viewBox="0 0 24 24"><path d="M6 4.7a1.3 1.3 0 0 1 2-1l12 7.17a1.3 1.3 0 0 1 0 2.26L8 20.3a1.3 1.3 0 0 1-2-1Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol>
+</svg>
+<div class="sky">
+  <header class="wrap">
+    <a class="brand" href="./" data-local><img src="assets/fusion.svg" alt="Fusion.io" width="151" height="25"></a>
+    <nav>
+      <a href="#play" data-t="how">How to play</a>
+      <a href="#atoms" data-t="atoms">Atoms</a>
+      <a href="#faq" data-t="faq">FAQ</a>
+      <a href="support/" data-local data-t="help">Support</a>
+    </nav>
+    <div class="actions">
+      <label class="language">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>
+        <span dir="ltr" id="lang-code">EN</span>
+        <svg class="caret" aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg>
+        <select aria-label="Language" dir="ltr"><option value="en">English</option><option value="es">Español</option><option value="ar">العربية</option></select>
+      </label>
+      <a class="get" href="go/?from=site" data-local><svg aria-hidden="true"><use href="#down"/></svg><span data-t="download">Download</span></a>
+    </div>
+  </header>
+  <main class="wrap hero">
+    <div class="intro">
+      <div class="overline"><span data-t="by">A Dynamo Games original</span></div>
+      <h1><span data-t="tap">One tap.</span> <em data-t="timing">Perfect timing.</em></h1>
+      <p class="lead" data-t="intro">Watch the atom. Launch your shot just before it crosses your path. How long can you keep the streak alive?</p>
+      <div class="buttons">
+        <button class="primary" data-demo hidden><svg aria-hidden="true"><use href="#aim"/></svg><span data-t="try">Try a shot</span></button>
+        <a class="watch" href="assets/gameplay-en.mp4" data-movie aria-haspopup="dialog"><svg aria-hidden="true"><use href="#triangle"/></svg><span data-t="watch">Watch trailer</span></a>
+      </div>
+      <div class="platforms" dir="ltr">
+        <a href="https://apps.apple.com/app/apple-store/id1440195366?pt=119391171&amp;ct=fusion_web&amp;mt=8"><svg viewBox="0 0 32 36" aria-hidden="true"><path fill="currentColor" d="M24 0c.3 3-2.5 8.1-7.5 8.1C16 4.7 19.7.5 24 0ZM28.6 11.9c-6.4 4.2-4.8 11.4 1.4 13.9-1.3 3.9-4.9 9.7-8 9.7-2.7 0-3.4-1.7-6.4-1.7-2.8 0-4 1.7-6.2 1.7C5.4 35.5 0 26.4 0 19.6 0 13 4.4 8.7 9.4 8.7c2.3 0 4.3 1.6 6.4 1.6 2 0 4-1.8 7-1.8 1.6 0 4.3.6 5.8 3.4Z"/></svg> App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.dynamogames.fusion&amp;utm_source=uxmankaxmi.github.io&amp;utm_medium=referral&amp;utm_campaign=fusion_web&amp;referrer=utm_source%3Duxmankaxmi.github.io%26utm_medium%3Dreferral%26utm_campaign%3Dfusion_web"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M1 1L18 18 1 35Z" fill="#38baf7"/><path d="M1 1Q2 0 4 1L24 12 18 18Z" fill="#40d990"/><path d="M1 35Q2 36 4 35L24 24 18 18Z" fill="#ff5058"/><path d="M18 18L24 12 31 16Q33 18 31 20L24 24Z" fill="#ffcb40"/></svg> Google Play</a>
+      </div>
+    </div>
+    <div class="orbit" aria-hidden="true">
+      <img src="assets/core.webp" alt="" fetchpriority="high" width="1254" height="1254">
+      <canvas width="1000" height="1000"></canvas>
+    </div>
+    <a class="explore" href="#play" aria-label="How to play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8 8 8-8"/></svg></a>
+    <button class="motion" aria-label="Pause animation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+  </main>
 </div>
+
+<section class="tour wrap" id="play">
+  <div class="guide">
+    <div class="overline" data-t="preview">Next update preview</div>
+    <h2 data-t="how">How to play</h2>
+    <div id="steps">
+      <button aria-pressed="true" aria-controls="screens">
+        <span class="number">01</span><span><strong data-t="fire">Time your shot</strong>
+        <span data-t="fireText">Tap anywhere to shoot straight up. Fire a little early so your shot meets the moving atom.</span></span>
+      </button>
+      <button aria-pressed="false" aria-controls="screens">
+        <span class="number">02</span><span><strong data-t="daily">Land five in a row</strong>
+        <span data-t="dailyText">The daily challenge gives you a new route each day. Miss a shot? Retry for free as often as you like.</span></span>
+      </button>
+      <button aria-pressed="false" aria-controls="screens">
+        <span class="number">03</span><span><strong data-t="unlock">Unlock new atoms</strong>
+        <span data-t="unlockText">Hit the gold center to score a perfect shot. Three perfect shots earn Trinity. Get 25 to unlock Prism.</span></span>
+      </button>
+    </div>
+  </div>
+  <div class="stage" id="screens">
+    <div class="phone">
+      <img width="474" height="842" src="assets/en-01-shot.jpg" alt="Launching a shot" data-shot="01-shot" loading="lazy">
+      <img width="474" height="842" src="assets/en-03-daily.jpg" alt="Daily challenge" data-shot="03-daily" loading="lazy" hidden>
+      <img width="474" height="842" src="assets/en-05-prism.jpg" alt="Prism in the atom collection" data-shot="05-prism" loading="lazy" hidden>
+    </div>
+  </div>
 </section>
-<section id="play">
-<p class="label" data-i="preview">Next update preview</p>
-<h2 data-i="ahead">A first look at Fusion.io</h2>
-<div class="gallery">
-<article><img src="assets/en-01-shot.jpg" width="474" height="842" alt="" data-shot="01-shot">
-<h3 data-i="shot">Aim for the center</h3><p data-i="shotText">Each hit scores one point. Hit the gold center for a perfect shot and build a streak.</p></article>
-<article><img src="assets/en-03-daily.jpg" width="474" height="842" alt="" data-shot="03-daily">
-<h3 data-i="five">Hit five in a row</h3><p data-i="fiveText">Try a new route every day. Miss a shot? Retry the daily challenge as often as you like.</p></article>
-<article><img src="assets/en-05-prism.jpg" width="474" height="842" alt="" data-shot="05-prism">
-<h3 data-i="atom">Choose your atom</h3><p data-i="atomText">Land 25 perfect shots to earn Prism. Win the daily challenge on three different days to unlock Sol.</p></article>
-</div>
+
+<section id="atoms" hidden>
+  <div class="wrap">
+    <div class="overline" data-t="collection">The collection</div>
+    <h2 data-t="choose">Pick your atom</h2>
+    <div class="rack"></div>
+    <div aria-live="polite" class="spec"><h3></h3><p></p></div>
+    <button class="primary" data-demo hidden><svg aria-hidden="true"><use href="#aim"/></svg><span data-t="try">Try a shot</span></button>
+  </div>
 </section>
-</main>
-<footer><a dir="ltr" href="https://uxmankaxmi.github.io/dynamo-games/">© Dynamo Games</a><a href="support/" data-local data-i="help">Support</a><a href="privacy/" data-i="privacy">Privacy &amp; deletion</a></footer>
+
+<section id="faq" class="wrap">
+  <div><div class="overline" data-t="help">Support</div><h2 data-t="questions">Common questions</h2>
+  <a href="support/" data-local class="text-link"><span data-t="support">Get help</span> <span aria-hidden="true">↗</span></a></div>
+  <div class="answers">
+    <details><summary data-t="q1">How do I get a perfect shot?</summary><p data-t="a1">Aim for the gold center of the moving atom. The glowing particles around it don’t count. Try a few shots here to get a feel for the delay.</p></details>
+    <details><summary data-t="q2">Does my choice of atom matter?</summary><p data-t="a2">All six atoms have the same speed and hit area. Pick the one with your favorite trail.</p></details>
+    <details><summary data-t="q3">Does this demo count toward my score?</summary><p data-t="a3">The demo is for practice. Scores and unlocks stay in the mobile game. The trailer shows the upcoming update, so your version may look different.</p></details>
+  </div>
+</section>
+
+<section class="closing">
+  <h2 data-t="again">One more shot?</h2>
+  <a class="primary" href="go/?from=site" data-local><svg aria-hidden="true"><use href="#down"/></svg><span data-t="get">Download Fusion.io</span></a>
+</section>
+<footer class="wrap">
+  <a dir="ltr" href="https://uxmankaxmi.github.io/dynamo-games/">© Dynamo Games</a>
+  <a href="support/" data-local data-t="help">Support</a>
+  <a href="privacy/" data-t="privacy">Privacy &amp; deletion</a>
+</footer>
+<dialog id="cinema" aria-label="Gameplay trailer">
+  <form method="dialog"><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
+  <video playsinline controls preload="none"></video>
+  <p data-t="preview">Next update preview</p>
+</dialog>
+<dialog id="practice" aria-label="Try a shot">
+  <form method="dialog"><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
+  <div class="scorebar"><span><span data-t="streak">Streak</span> <b id="streak">0</b></span><span><span data-t="best">Best</span> <b id="best">0</b></span></div>
+  <button id="launch" autofocus>
+    <canvas width="640" height="800" aria-hidden="true"></canvas>
+    <span id="signal" role="status"></span>
+    <span class="prompt" data-t="shoot">Tap to shoot</span>
+  </button>
+  <a href="go/?from=site" class="text-link" data-local data-t="get">Download Fusion.io</a>
+</dialog>
 </body>
 </html>
