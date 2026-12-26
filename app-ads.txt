@@ -1,3 +1,5 @@
 google.com, pub-7542477192927484, DIRECT, f08c47fec0942fa0
 pubmatic.com, 159856, DIRECT, 5d62403b186f2ace
 openx.com, 696802926, DIRECT, 6a698e2ec38604c6
+yango-ads.com, 339124657, DIRECT
+yandex.com, 339124657, DIRECT
