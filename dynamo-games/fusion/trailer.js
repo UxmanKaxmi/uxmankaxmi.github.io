@@ -6,8 +6,8 @@
   // The download page gets its locale from the device routing script.
   if (document.querySelector('#home') && lang !== 'en') {
     const labels = lang === 'ar'
-      ? ['شاهد العرض', 'إغلاق', 'نظرة على التحديث القادم']
-      : ['Ver tráiler', 'Cerrar', 'Avance de la próxima actualización']
+      ? ['شاهد الفيديو', 'إغلاق', 'تسجيل من جهاز أندرويد']
+      : ['Ver tráiler', 'Cerrar', 'Grabado en Android']
     watch.querySelector('span').textContent = labels[0]
     dialog.setAttribute('aria-label',labels[0])
     dialog.querySelector('.close').setAttribute('aria-label',labels[1])

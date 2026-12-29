@@ -9,7 +9,8 @@
     es: {
       nav: 'Récords', mode: 'Arcade', title: 'Récords mundiales',
       lead: '¿Cuántos aciertos seguidos puedes conseguir antes de fallar?',
-      waiting: 'Aún no hay puntuación', pending: 'Los récords llegarán con una próxima actualización.',
+      waiting: 'A la espera de la primera puntuación', iosOnly: 'La versión 6 solo usa Game Center',
+      pending: 'Las puntuaciones de Arcade en Android cuentan para los récords mundiales.',
       world: 'Récord mundial', players: 'Jugadores estimados', through: 'Hasta el',
       note: 'Mostramos las mejores puntuaciones de Arcade y el número estimado de jugadores según los informes de juego. Solo cuentan las partidas con al menos un acierto. Las clasificaciones del juego son independientes.',
       live: 'Mejores puntuaciones recibidas · Actualización diaria', privacy: 'Cómo funciona',
@@ -18,7 +19,8 @@
     ar: {
       nav: 'الأرقام القياسية', mode: 'أركيد', title: 'الأرقام القياسية العالمية',
       lead: 'كم إصابة متتالية يمكنك تحقيقها قبل أول إخفاق؟',
-      waiting: 'بانتظار أول نتيجة', pending: 'يبدأ تسجيل الأرقام القياسية مع تحديث قادم للعبة.',
+      waiting: 'بانتظار وصول أول نتيجة', iosOnly: 'الإصدار ٦ يستخدم Game Center فقط',
+      pending: 'تُحتسب نتائج أركيد على أندرويد ضمن الأرقام القياسية العالمية.',
       world: 'الرقم العالمي', players: 'العدد التقديري للاعبين', through: 'حتى',
       note: 'نعرض أعلى نتائج أركيد والعدد التقديري للاعبين من تقارير اللعب. نحتسب فقط الجولات التي شهدت إصابة واحدة على الأقل. قوائم الصدارة داخل اللعبة مستقلة عن هذه الأرقام.',
       live: 'أعلى النتائج التي وصلتنا · تحديث يومي', privacy: 'كيف يعمل ذلك؟',

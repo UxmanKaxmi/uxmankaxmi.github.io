@@ -1,4 +1,4 @@
-// A local practice loop for the opening shot. No storage or connection to player accounts.
+// Orbit browser preview. No storage or connection to player accounts.
 (() => {
   const dialog = document.querySelector('#practice')
   const launch = document.querySelector('#launch')
@@ -8,18 +8,15 @@
   const words = {
     en: {
       names: ['Pearl','Eclipse','Trinity','Nova','Prism','Sol'],
-      how: ['Your first atom. Ready from the start.', 'Make 100 fusions across your runs.', 'Land three perfect shots.', 'Try the red trail for one run in the game before you buy.', 'Land 25 perfect shots.', 'Clear the daily challenge on three different days.'],
-      cue: 'Tap now', hit:'Nice shot!', perfect:'Perfect!', miss:'Missed! Try again', tip:'Fire before it crosses the center.'
+      how: ['Your first atom. Ready from the start.', 'Make 100 fusions across your runs.', 'Land three perfect shots.', 'Try the red trail for one run in the game before you buy.', 'Land 25 perfect shots.', 'In Orbit, reach a 5× combo. You can also win the Daily challenge on three different days.'],
     },
     es: {
       names: ['Perla','Eclipse','Trío','Nova','Prisma','Sol'],
-      how: ['Tu primer átomo. Disponible desde el inicio.', 'Acumula 100 fusiones entre todas tus partidas.', 'Consigue tres tiros perfectos.', 'Prueba la estela roja durante una partida antes de comprar a Nova.', 'Consigue 25 tiros perfectos.', 'Supera el reto diario en tres días distintos.'],
-      cue: 'Toca ahora', hit:'¡Bien hecho!', perfect:'¡Perfecto!', miss:'¡Inténtalo de nuevo!', tip:'Dispara antes de que cruce el centro.'
+      how: ['Tu primer átomo. Disponible desde el inicio.', 'Acumula 100 fusiones entre todas tus partidas.', 'Consigue tres tiros perfectos.', 'Prueba la estela roja durante una partida antes de comprar a Nova.', 'Consigue 25 tiros perfectos.', 'Logra un combo de 5× en Orbit o supera el reto diario en tres días distintos.'],
     },
     ar: {
       names: ['لؤلؤة','كسوف','ثلاثية','نوفا','منشور','شمس'],
-      how: ['ذرتك الأولى. متاحة من البداية.', 'حقق ١٠٠ اندماج عبر جولاتك.', 'حقق ثلاث إصابات مثالية.', 'جرّب الأثر الأحمر لجولة واحدة في اللعبة قبل شراء نوفا.', 'حقق ٢٥ إصابة مثالية.', 'أكمل التحدي اليومي في ثلاثة أيام مختلفة.'],
-      cue: 'اضغط الآن', hit:'إصابة رائعة!', perfect:'مثالي!', miss:'حاول مجددًا!', tip:'أطلق ذرتك قبل أن يعبر الهدف المنتصف.'
+      how: ['ذرتك الأولى. متاحة من البداية.', 'حقق ١٠٠ اندماج عبر جولاتك.', 'حقق ثلاث إصابات مثالية.', 'جرّب الأثر الأحمر لجولة واحدة في اللعبة قبل شراء نوفا.', 'حقق ٢٥ إصابة مثالية.', 'حقق سلسلة 5× في Orbit أو أكمل التحدي اليومي في ثلاثة أيام مختلفة.'],
     }
   }[document.documentElement.lang]
   const colors = ['#cfddff','#d9e4ff','#e3e7fc','#ff5743','#7ddcff','#ffaa42']
@@ -114,125 +111,276 @@
   select(0)
   document.querySelector('#atoms').hidden=false
 
-  // Opening route from game/paths.json. Use the game's 640-unit width and crop the empty sky.
-  const route = [[480,456],[412.455,452.989],[317.855,452.043],[116.591,457.116]]
-  const lengths = route.slice(1).map(([x,y],i)=>Math.hypot(x-route[i][0],y-route[i][1]))
-  const length = lengths.reduce((a,b)=>a+b)
-  const targetSpeed = 100, shotSpeed = 600, x = 318.193, y = 862.009, radius = 51.445
-  function target(t) {
-    let d = length - Math.abs(length - (t * targetSpeed) % (2*length))
-    for(let i=0; i<lengths.length; i++) {
-      if(d<=lengths[i]) return route[i].map((a,j)=>a+(route[i+1][j]-a)*d/lengths[i])
-      d-=lengths[i]
+  const ui = {
+    en: {
+      level:'Level', pause:'Pause', resume:'Resume', replay:'Play again', retry:'Try again',
+      first:'Tap when the gate glows', two:'Catch two sparks with one tap', one:'Catch the remaining sparks', now:'Tap now',
+      perfect:'Perfect!', hit:'Hit!', double:'Double!', perfectDouble:'Perfect double!', early:'Too early', late:'Too late',
+      paused:'Paused', won:'Level clear!', lost:'Out of hearts', hearts:'Hearts', sparks:'Sparks', combo:'Best combo', perfects:'Perfect hits',
+      demo:'Orbit demo', choose:'Choose a demo level', next:'Play Level 7', again:'Back to Level 1', help:'Tap the board or press Space', waiting:'Wait for the spark'
+    },
+    es: {
+      level:'Nivel',pause:'Pausa',resume:'Continuar',replay:'Jugar de nuevo',retry:'Reintentar',
+      first:'Toca cuando brille la zona',two:'Atrapa dos chispas con un toque',one:'Atrapa las chispas que faltan',now:'Toca ahora',
+      perfect:'¡Perfecto!',hit:'¡Acierto!',double:'¡Doble!',perfectDouble:'¡Doble perfecto!',early:'Muy pronto',late:'Muy tarde',
+      paused:'En pausa',won:'¡Nivel superado!',lost:'Sin corazones',hearts:'Corazones',sparks:'Chispas',combo:'Mejor combo',perfects:'Aciertos perfectos',
+      demo:'Demo de Orbit',choose:'Elige un nivel',next:'Jugar al nivel 7',again:'Volver al nivel 1',help:'Toca la pantalla o pulsa Espacio',waiting:'Espera la chispa'
+    },
+    ar: {
+      level:'المستوى',pause:'إيقاف مؤقت',resume:'متابعة',replay:'العب مجددًا',retry:'حاول مجددًا',
+      first:'اضغط عندما تضيء البوابة',two:'التقط شرارتين بضغطة واحدة',one:'التقط الشرارات المتبقية',now:'اضغط الآن',
+      perfect:'إصابة مثالية!',hit:'أصبت!',double:'إصابة مزدوجة!',perfectDouble:'إصابة مزدوجة مثالية!',early:'مبكرًا',late:'متأخرًا',
+      paused:'توقف مؤقت',won:'اكتمل المستوى!',lost:'نفدت القلوب',hearts:'القلوب',sparks:'الشرارات',combo:'أفضل سلسلة',perfects:'إصابات مثالية',
+      demo:'تجربة Orbit',choose:'اختر مستوى',next:'العب المستوى 7',again:'العودة إلى المستوى 1',help:'اضغط على اللوحة أو مفتاح المسافة',waiting:'انتظر الشرارة'
     }
-    return route.at(-1)
+  }[document.documentElement.lang]
+  const $ = sel => dialog.querySelector(sel)
+  const levels = [...dialog.querySelectorAll('[data-level]')]
+  const sky=new Image()
+  sky.src='assets/orbit-sky.png'
+  const planets=[]
+  // The actual planet faces are isolated inside the empty ring in the two game frames.
+  for (const [i,img] of [...document.querySelectorAll('#screens img')].slice(0,2).entries()) {
+    planets[i]=img
+    img.loading='eager'
   }
-
-  const signal = document.querySelector('#signal')
-  let prev=0, time=0, fired=null, ready=0, impact=null, frame, streak=0, best=0
-  function result(hit,perfect) {
-    streak=hit ? streak+1 : 0
-    best=Math.max(streak,best)
-    document.querySelector('#streak').textContent=streak
-    document.querySelector('#best').textContent=best
-    signal.textContent=hit ? (perfect ? words.perfect : words.hit) : words.miss
-    fired=null
-    ready=time+.72
-    impact=hit ? target(time) : null
+  let run,paused=false,raf=0,last=0,bursts=[]
+  const paint=(node,str)=>{if(node.textContent!==str)node.textContent=str}
+  const levelName=n=>ui.level+' '+n
+  $('.stages').setAttribute('aria-label',ui.choose)
+  launch.setAttribute('aria-label',ui.help)
+  for (const option of levels) {
+    const n=Number(option.dataset.level)
+    option.textContent=levelName(n)
+    option.onclick=()=>{if(run.level!==n)start(n);else if(!paused && !$('#decision').hidden)start(n);else if(!paused)launch.focus()}
   }
-  function step(t) {
-    const [u,v]=target(t)
-    if(fired!==null) {
-      const sy=y-(t-fired)*shotSpeed
-      // Check the near point of the path for a center hit before scoring a glancing shot.
-      if(sy <= v+radius+21 && sy >= v-radius-21) {
-        let closest=Infinity
-        for(let s=t;s<=t+.26;s+=1/240) {
-          const [tx,ty]=target(s)
-          closest=Math.min(closest,Math.hypot(x-tx,y-(s-fired)*shotSpeed-ty))
+  function point(s){
+    const theta=run.distance(s)*(s.lane?-1:1),r=s.lane?170:245
+    return [320-Math.sin(theta)*r,404+Math.cos(theta)*r]
+  }
+  function star(x,y,r,angle,lit) {
+    ctx.save()
+    ctx.translate(x,y)
+    ctx.rotate(angle)
+    const g=ctx.createRadialGradient(0,0,0,0,0,r)
+    g.addColorStop(0,'#fffcec');g.addColorStop(.42,'#ffc143');g.addColorStop(1,'#ff890a')
+    ctx.fillStyle=g;ctx.strokeStyle='#fff9df';ctx.lineWidth=2.7
+    ctx.shadowColor='#ffc142';ctx.shadowBlur=lit?30:14
+    ctx.beginPath()
+    for(let j=0;j<8;j++){
+      const radius=j%2?r*.39:r
+      ctx.lineTo(Math.cos(j*Math.PI/4)*radius,Math.sin(j*Math.PI/4)*radius)
+    }
+    ctx.closePath();ctx.fill();ctx.stroke()
+    ctx.restore()
+  }
+  function lane(index,tint) {
+    const radius=index?170:245
+    const lit=run.sparks.some(s=>s.lane===index && run.inside(s))
+    ring(ctx,320,404,radius,radius,0,tint+'22',10)
+    ring(ctx,320,404,radius,radius,0,tint+'b0',2)
+    ctx.save()
+    ctx.translate(320,404)
+    for(let j=0;j<48;j++){
+      ctx.rotate(tau/48);ctx.fillStyle=tint+'88';ctx.fillRect(-1,radius-4,2,8)
+    }
+    const edge=lit?'#ffda78':tint
+    const a=Math.PI/2-run.width,b=Math.PI/2+run.width
+    ctx.beginPath();ctx.arc(0,0,radius+23,a,b);ctx.arc(0,0,radius-23,b,a,true);ctx.closePath()
+    ctx.fillStyle=edge+(lit?'55':'32');ctx.strokeStyle=edge;ctx.lineWidth=3
+    ctx.shadowColor=edge;ctx.shadowBlur=lit?18:3;ctx.fill();ctx.stroke()
+    ctx.fillStyle='#ffffffcc';ctx.fillRect(-1.4,radius-20,2.8,40)
+    ctx.restore()
+  }
+  const backdrop=document.createElement('canvas')
+  backdrop.width=960;backdrop.height=1440
+  function compose(){
+    if(!run)return
+    const c=backdrop.getContext('2d'), blue=run.level===1
+    const base=blue?'#081d30':'#260e17',tint=blue?'#64e8ff':'#ff8e51'
+    c.setTransform(1.5,0,0,1.5,0,0)
+    c.fillStyle=base;c.fillRect(0,0,640,960)
+    if(sky.naturalWidth){
+      c.globalCompositeOperation='screen';c.globalAlpha=.5;c.drawImage(sky,0,-185,640,1200)
+      c.globalCompositeOperation='source-over';c.globalAlpha=1
+    }
+    const face=planets[blue?0:1],size=blue?162:121
+    glow(c,320,404,size*1.24,tint)
+    c.save()
+    c.beginPath();c.arc(320,404,size,0,tau);c.clip()
+    if(face.naturalWidth){
+      const scale=face.naturalWidth/640
+      c.drawImage(face,(320-size)*scale,(464-size)*scale,size*2*scale,size*2*scale,320-size,404-size,size*2,size*2)
+    } else disc(c,320,404,size*.73,tint)
+    c.restore()
+  }
+  for (const img of [...planets,sky]) img.addEventListener('load',compose)
+  function render() {
+    const tint=run.level===1?'#72e5ff':'#ffab67'
+    ctx.setTransform(1.5,0,0,1.5,0,0)
+    ctx.drawImage(backdrop,0,0,640,960)
+    lane(0,tint)
+    if(run.level===7)lane(1,tint)
+    const active=run.sparks.some(s=>run.inside(s))
+    for(const s of run.sparks){
+      const [x,y]=point(s)
+      const lit=run.inside(s)
+      glow(ctx,x,y,lit?57:37,'#ffaf36')
+      star(x,y,lit?26:23,0,lit)
+    }
+    const pulse=run.phase==='pulse'
+    glow(ctx,320,824,76,active?'#ffc966':tint)
+    disc(ctx,320,824,51,'#081321')
+    ring(ctx,320,824,50,50,0,active?'#ffcd69':tint,2.8)
+    if(!pulse){
+      atom(ctx,selected,320,824,24)
+    } else {
+      const t=run.elapsed/OrbitRun.travel
+      const targets=run.caught.length?run.caught.map(point):[[320,649]]
+      for(const [tx,ty] of targets){
+        const x=320+(tx-320)*t, y=824+(ty-824)*t
+        const g=ctx.createLinearGradient(x,y,320,824)
+        g.addColorStop(0,'#fff');g.addColorStop(1,colors[selected]+'00')
+        ctx.beginPath();ctx.moveTo(x-9,y);ctx.lineTo(x+9,y);ctx.lineTo(320,824);ctx.fillStyle=g;ctx.fill()
+        atom(ctx,selected,x,y,22)
+      }
+    }
+    if(!quiet.matches && run.feedback>0){
+      const t=1-run.feedback/.66
+      ctx.save();ctx.globalAlpha=(1-t)**2
+      for(const [x,y] of bursts){
+        ring(ctx,x,y,20+t*85,20+t*85,0,'#ffe391',3.5)
+        for(let i=0;i<14;i++){
+          const r=(45+(i%3)*25)*Math.sqrt(t)
+          disc(ctx,x+r*Math.sin(i*tau/14),y+r*Math.cos(i*tau/14)+t*t*46,3.5,'#ffdd70')
         }
-        if(closest<=radius+21) result(true,closest<=radius*.25)
       }
-      if(sy<254) result(false,false)
-    } else if(t>=ready) {
-      const next=target(t+(y-v)/shotSpeed)
-      const message=Math.abs(next[0]-x)<26 ? words.cue : words.tip
-      if(signal.textContent!==message) signal.textContent=message
+      ctx.restore()
+    }
+    const cue=active&&!pulse ? ui.now : run.guide ? ui.waiting : ''
+    paint($('#cue'),cue)
+    const hint=run.level===1?ui.first:run.sparks.some(s=>run.sparks.some(o=>o!==s&&o.at===s.at))?ui.two:ui.one
+    paint($('#mission'),hint)
+    if(run.feedback<=0 || pulse)$('#hit-text').hidden=true
+    const gate=active&&!pulse
+    if(launch.dataset.gate!==String(gate)){
+      launch.dataset.gate=String(gate)
+      if(gate) paint($('#play-status'),ui.now)
     }
   }
-  function paint() {
-    ctx.setTransform(1,0,0,1,0,-218)
-    ctx.clearRect(0,218,640,800)
-    const [u,v]=target(time)
-    const t=quiet.matches?0:time
-    ring(ctx,x,1850,1330,917,0,'#a6d2ff85',2)
-    if(time>=ready || !impact) {
-      glow(ctx,u,v,110,'#9ec5fd')
-      for(let i=0;i<3;i++){
-        const angle=i*Math.PI/3+t*.47
-        ring(ctx,u,v,90,32,angle,'#e9f4ffa0',1.7)
-        const a=t*(2.7+i*.43)+i*2.51
-        const dx=Math.cos(a)*90,dy=Math.sin(a)*32
-        disc(ctx,u+Math.cos(angle)*dx-Math.sin(angle)*dy,v+Math.sin(angle)*dx+Math.cos(angle)*dy,5,'white')
+  function updateHud(){
+    paint($('#progress'),run.hits+' / '+run.goal)
+    $('.hearts').setAttribute('aria-label',ui.hearts+' '+run.hearts)
+    $('.hearts').querySelectorAll('i').forEach((i,n)=>i.classList.toggle('empty',n>=run.hearts))
+    const count=ui.sparks+' '+run.hits+' / '+run.goal+' · '+ui.hearts+' '+run.hearts
+    launch.setAttribute('aria-label',ui.help+' · '+count)
+    const message=$('#hit-text')
+    message.replaceChildren()
+    if(run.feedback>0){
+      if(run.combo){
+        const b=document.createElement('b');b.textContent=run.combo+'×';message.append(b)
       }
-      ring(ctx,u,v,radius,radius,0,'#ecf5ff9c',1.8)
-      disc(ctx,u,v,radius*.25,'#ffbf55')
-      disc(ctx,u,v,7,'#fff6cf')
-    } else {
-      const f=(ready-time)/.72
-      ctx.globalAlpha=f
-      glow(ctx,...impact,110,'#ffba56')
-      if(!quiet.matches) for(const r of [150,180,200]) ring(ctx,...impact,r*(1-f),r*(1-f),0,'#ffd092',2)
-      ctx.globalAlpha=1
+      const wording=ui[run.outcome]
+      message.append(document.createTextNode(wording))
+      paint($('#play-status'),wording+' · '+count)
+      message.hidden=false
+    }else{
+      paint($('#play-status'),levelName(run.level)+' · '+count)
+      message.hidden=true
     }
-    if(time<ready) return
-    const sy=fired===null ? y : y-(time-fired)*shotSpeed
-    if(fired===null) {
-      ring(ctx,x,y,42,42,0,'#ffffff94',2)
-      ctx.strokeStyle='#ffcf90'
-      ctx.lineWidth=3
-      ctx.beginPath()
-      ctx.moveTo(x-10,y-54)
-      ctx.lineTo(x,y-64)
-      ctx.lineTo(x+10,y-54)
-      ctx.stroke()
-    } else {
-      const end=Math.min(y,sy+166)
-      const trail=ctx.createLinearGradient(0,sy,0,end)
-      trail.addColorStop(0,colors[selected])
-      trail.addColorStop(1,colors[selected]+'00')
-      ctx.fillStyle=trail
-      ctx.beginPath()
-      ctx.moveTo(x-15,sy)
-      ctx.lineTo(x,end)
-      ctx.lineTo(x+15,sy)
-      ctx.fill()
+  }
+  function panel(mode){
+    cancelAnimationFrame(raf)
+    const pause=mode==='paused',won=mode==='won'
+    paused=pause
+    launch.inert=true
+    $('#decision').hidden=false
+    $('#hold').disabled=!pause
+    $('#hold').setAttribute('aria-label',pause?ui.resume:ui.pause)
+    $('#hold path').setAttribute('d',pause?'M7 5 18 12 7 19Z':'M8 5v14M16 5v14')
+    paint($('#result-caption'),ui.demo+' · '+levelName(run.level))
+    paint($('#result-title'),ui[mode])
+    $('#stars').hidden=!won
+    if(won){
+      const n=1+Number(run.hearts===3)+Number(run.perfects>=Math.max(2,Math.ceil(run.goal/3)))
+      paint($('#stars'),'★'.repeat(n)+'☆'.repeat(3-n))
     }
-    atom(ctx,selected,x,sy,21)
+    const stats=[[ui.sparks,run.hits+' / '+run.goal],[ui.combo,run.peak+'×'],[ui.perfects,run.perfects]]
+    $('#result-stats').replaceChildren(...stats.map(([label,value])=>{
+      const item=document.createElement('span')
+      item.textContent=label+'\u00a0\u2066'+value+'\u2069'
+      return item
+    }))
+    paint($('#proceed'),pause?ui.resume:won?(run.level===1?ui.next:ui.again):ui.retry)
+    paint($('#retry'),pause?ui.retry:ui.replay)
+    $('#retry').hidden=mode==='lost'
+    $('#proceed').onclick=()=>pause?resume():start(won?(run.level===1?7:1):run.level)
+    $('#retry').onclick=()=>start(run.level)
+    paint($('#play-status'),ui[mode]+' · '+stats.map(pair=>pair.join(' ')).join(' · '))
+    $('#proceed').focus({preventScroll:true})
   }
-  function tick(now) {
-    const dt=prev ? Math.min((now-prev)/1000,.08) : 0
-    prev=now
-    time+=dt
-    step(time)
-    paint()
-    frame=requestAnimationFrame(tick)
+  function tick(now){
+    if(!dialog.open||paused)return
+    const dt=last?Math.min(.08,(now-last)/1000):0
+    last=now
+    const phase=run.phase
+    run.update(dt)
+    if(phase==='pulse' && run.phase!=='pulse'){
+      bursts=run.caught.map(point)
+      updateHud()
+    }
+    render()
+    if(run.phase==='won'||run.phase==='lost'){panel(run.phase);return}
+    raf=requestAnimationFrame(tick)
   }
-  launch.onclick=()=>{
-    if(fired!==null || time<ready) return
-    fired=time
-    signal.textContent=''
+  function resume(){
+    cancelAnimationFrame(raf)
+    paused=false;last=0
+    launch.inert=false
+    $('#decision').hidden=true
+    $('#hold').disabled=false
+    $('#hold').setAttribute('aria-label',ui.pause)
+    $('#hold path').setAttribute('d','M8 5v14M16 5v14')
+    launch.focus({preventScroll:true})
+    render()
+    raf=requestAnimationFrame(tick)
   }
-  dialog.onclose=()=>cancelAnimationFrame(frame)
-  document.querySelectorAll('[data-demo]').forEach(button=>{
-    button.hidden=false
-    button.onclick=()=>{
-      time=ready=prev=streak=0
-      fired=impact=null
-      document.querySelector('#streak').textContent='0'
-      dialog.showModal()
-      launch.focus()
-      tick(performance.now())
+  function start(level){
+    run=new OrbitRun(level)
+    dialog.dataset.world=level
+    levels.forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.level)===level))
+    compose()
+    updateHud()
+    resume()
+  }
+  function shoot(){
+    if(!paused && dialog.open && run.fire())render()
+  }
+  launch.addEventListener('pointerdown',event=>{
+    if(event.button===0 && event.isPrimary){event.preventDefault();launch.focus({preventScroll:true});shoot()}
+  })
+  launch.addEventListener('click',event=>{if(event.detail===0)shoot()})
+  launch.addEventListener('keydown',event=>{
+    if(event.code==='Space'||event.key==='Enter'){
+      event.preventDefault()
+      if(!event.repeat)shoot()
     }
   })
+  $('#hold').onclick=()=>paused?resume():panel('paused')
+  dialog.addEventListener('keydown',event=>{
+    if(!event.repeat && event.code==='KeyP' && !$('#hold').disabled)$('#hold').click()
+  })
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden&&dialog.open&&!paused&&!$('#hold').disabled)panel('paused')
+  })
+  dialog.addEventListener('close',()=>{cancelAnimationFrame(raf);last=0})
+  function open(){
+    if(!dialog.open)dialog.showModal()
+    start(1)
+  }
+  document.querySelectorAll('[data-demo]').forEach(button=>{
+    button.hidden=false
+    button.onclick=open
+  })
+  if(new URLSearchParams(location.search).get('demo')==='orbit') open()
 })()

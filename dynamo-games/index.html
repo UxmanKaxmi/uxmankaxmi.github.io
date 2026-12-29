@@ -3,46 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dynamo Games | Mobile games for iPhone, iPad and Android</title>
-<meta name="description" content="Explore mobile games from Dynamo Games. Dodge a ghost in Ward 01, guide a ladybug through garden mazes or time your shot in Fusion.io.">
+<title>Dynamo Games · Ladybug Adventures, Fusion.io and Ward 01</title>
+<meta name="description" content="Play a browser demo, explore our mobile games and get help with Ladybug Adventures, Fusion.io and Ward 01.">
+<meta name="theme-color" content="#070a10">
 <link rel="canonical" href="https://uxmankaxmi.github.io/dynamo-games/">
-<style>
-*{box-sizing:border-box}
-body{margin:0;color:#102030;background:#f5f4ef;font:17px/1.45 system-ui,sans-serif}
-header,main,footer{width:min(1110px,90%);margin:auto}
-header,footer{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid #10203030}
-header strong{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-1px}
-strong:before{content:'D';display:grid;place-items:center;width:36px;height:36px;border-radius:11px;color:white;background:#273be2;font:bold italic 26px Arial}
-a{color:inherit;text-underline-offset:4px}
-h1{font-size:clamp(44px,6vw,78px);line-height:1.1;letter-spacing:-.065em;margin:.65em 0 .45em}
-section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px}
-section a{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;position:relative;isolation:isolate;overflow:hidden;border-radius:28px;color:white;padding:clamp(22px,2.3vw,32px);background:#080c15 radial-gradient(ellipse at 58% 28%,#28354a,transparent 65%)}
-section a:first-child{background:linear-gradient(#102d2611 0%,#0b352ded 55%,#072c24 80%),url(ladybug/assets/garden.webp) center top/cover}
-img{display:block;width:100%;height:clamp(210px,22vw,290px);object-fit:contain;transition:transform .3s}
-a:first-child img{width:82%;margin-inline:auto;filter:drop-shadow(0 14px 14px #00190466)}
-h2{font-size:clamp(26px,2.4vw,32px);line-height:1.1;letter-spacing:-.045em;margin:22px 0 10px}
-p{margin:0 0 26px;color:#ffffffdf;max-width:34ch;min-height:3em}
-span{display:inline-block;margin-top:auto;padding:13px 22px;border-radius:30px;color:#092826;background:#ffdc7b;font-weight:700}
-a+a span{background:#f1edff}
-.game{background:#051316 radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--tint) 23%,#031012),transparent 62%)}
-.game span{background:var(--tint)}
-footer{border:0;font-size:14px}
-@media(prefers-reduced-motion:no-preference){section a:is(:hover,:focus-visible) img{transform:scale(1.05)}}
-@media(max-width:750px){section{grid-template-columns:1fr}header{font-size:15px}img{height:180px}p{min-height:0}}
-</style>
+<link rel="stylesheet" href="studio.css?v=orbit1">
+<script src="studio.js?v=orbit1" defer></script>
 </head>
 <body>
-<header><strong>Dynamo Games</strong><a href="mailto:zaki_us94@hotmail.com">Contact</a></header>
-<main><h1>Our games</h1>
-<section aria-label="Mobile games">
-<a href="ladybug/"><img src="ladybug/assets/ruby.webp" alt=""><h2>Ladybug Adventures</h2><p>Guide Ruby through 30 garden mazes. Collect every coin and dodge the thorns.</p><span>Explore the gardens →</span></a>
-<a href="fusion/"><img src="fusion/assets/orbit.png" alt=""><h2>Fusion.io</h2><p>Watch the orbit. Tap at just the right moment to hit the moving atom.</p><span>Explore Fusion.io →</span></a>
-<!-- game:ward01 -->
-<a href="ward01/" class="game" style="--tint:#8ef9cf">
-<img src="ward01/assets/visitor.png" alt=""><h2>Ward 01</h2>
-<p>Freeze the ghost with your flashlight. Find the key and escape through the green door.</p><span>Explore Ward 01 →</span></a>
-<!-- /game:ward01 -->
-<!-- Add games here -->
-</section></main>
-<footer>© Dynamo Games</footer>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <filter id="white-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .213 .715 .072 0 0"/></filter>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.8q0-3.7 3.25-1.8L21 10.38q2.66 1.62 0 3.24L8.25 21Q5 23 5 19.2Z"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+</svg>
+<a href="#games" class="skip">Skip to games</a>
+<header class="wrap">
+  <a class="logo" aria-label="Dynamo Games home" href="#top"><img src="media/logo.png" width="138" height="69" alt="Dynamo Games"></a>
+  <nav aria-label="Site">
+    <a href="#games">Games</a>
+    <details class="menu"><summary>Support <svg aria-hidden="true"><use href="#down"/></svg></summary>
+      <div><a href="ladybug/#support">Ladybug Adventures</a><a href="fusion/support/">Fusion.io</a><a href="ward01/support/">Ward 01</a></div>
+    </details>
+    <a class="contact" href="mailto:zaki_us94@hotmail.com">Contact <svg aria-hidden="true"><use href="#out"/></svg></a>
+  </nav>
+</header>
+<main id="top">
+  <h1 class="sr">Dynamo Games</h1>
+  <section class="feature" aria-label="Featured games" aria-roledescription="carousel">
+    <div id="slides" aria-live="polite">
+    <article class="slide space" aria-label="Fusion.io, 1 of 3">
+      <div class="scene cosmos" aria-hidden="true"><div class="planets">
+        <img class="iris" src="media/iris.png" alt=""><img class="azure" src="fusion/assets/azure.png" alt="" fetchpriority="high">
+        <i class="spark a"></i><i class="spark b"></i><i class="spark c"></i>
+      </div></div>
+      <div class="wrap"><div class="feature-text">
+        <div class="tag"><i></i>Playable preview</div>
+        <h2><img src="fusion/assets/fusion.svg" alt="Fusion.io" width="476" height="78"></h2>
+        <p>Time your tap to catch a spark as it circles Azure. Can you catch two at once on Ember?</p>
+        <div class="actions"><a class="primary" href="fusion/?demo=orbit"><svg aria-hidden="true"><use href="#play"/></svg>Play Orbit</a><a class="more" href="fusion/">View game <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </div></div>
+    </article>
+    <article class="slide garden" aria-label="Ladybug Adventures, 2 of 3" hidden>
+      <div class="scene meadow" aria-hidden="true"><div class="bugs"><img class="violet" src="media/violet.png" alt=""><img class="ruby" src="ladybug/assets/ruby.webp" alt=""><img class="golden" src="media/golden.png" alt=""></div></div>
+      <div class="wrap"><div class="feature-text">
+        <div class="tag"><i></i>Garden mazes</div>
+        <h2 class="lady">Ladybug <strong>Adventures</strong></h2>
+        <p>Guide Ruby through the maze, dodge the spinning saw and collect all 18 coins. Can you beat your time?</p>
+        <div class="actions"><a class="primary" href="https://playladybug.pages.dev/challenge/"><svg aria-hidden="true"><use href="#play"/></svg>Play challenge</a><a class="more" href="ladybug/">View game <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </div></div>
+    </article>
+    <article class="slide ward" aria-label="Ward 01, 3 of 3" hidden>
+      <div class="scene escape" aria-hidden="true"></div>
+      <div class="wrap"><div class="feature-text">
+        <div class="tag"><i></i>Stealth horror</div>
+        <h2><img src="ward01/assets/wordmark.svg" alt="Ward 01" width="696" height="198"></h2>
+        <p>Shine your flashlight on the mask to freeze the ghost. Grab the key and run for the green door.</p>
+        <div class="actions"><a class="primary" href="ward01/">View game <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="more" href="ward01/#rooms">Explore rooms</a></div>
+      </div></div>
+    </article>
+    </div>
+    <div class="controls wrap" hidden>
+      <div class="pager">
+        <button type="button" aria-label="Show Fusion.io" aria-pressed="true"></button>
+        <button type="button" aria-label="Show Ladybug Adventures" aria-pressed="false"></button>
+        <button type="button" aria-label="Show Ward 01" aria-pressed="false"></button>
+      </div>
+      <div class="arrows">
+        <button type="button" aria-label="Previous game"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" aria-label="Next game"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section class="catalog wrap" id="games" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">Our games</h2>
+    <div class="lineup">
+      <a href="ladybug/" class="game">
+        <div class="cover wild"><div class="bugs"><img class="violet" src="media/violet.png" alt=""><img class="ruby" src="ladybug/assets/ruby.webp" alt=""><img class="golden" src="media/golden.png" alt=""></div></div>
+        <div class="name"><h3>Ladybug Adventures</h3><svg aria-hidden="true"><use href="#arrow"/></svg></div>
+        <p>Garden mazes <span>·</span> iOS &amp; Android</p>
+      </a>
+      <a href="fusion/" class="game">
+        <div class="cover inferno"><img src="media/ember.png" alt=""><i class="spark"></i></div>
+        <div class="name"><h3>Fusion.io</h3><svg aria-hidden="true"><use href="#arrow"/></svg></div>
+        <p>Arcade <span>·</span> iOS &amp; Android</p>
+      </a>
+      <!-- game:ward01 -->
+      <a href="ward01/" class="game">
+        <div class="cover haunt"><img src="ward01/assets/encounter.jpg" alt=""></div>
+        <div class="name"><h3>Ward 01</h3><svg aria-hidden="true"><use href="#arrow"/></svg></div>
+        <p>Stealth horror <span>·</span> Android</p>
+      </a>
+      <!-- /game:ward01 -->
+      <!-- Add games here -->
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <span>© Dynamo Games</span>
+  <details class="menu"><summary>Privacy <svg aria-hidden="true"><use href="#down"/></svg></summary>
+    <div><a href="ladybug/privacy/">Ladybug Adventures</a><a href="fusion/privacy/">Fusion.io</a><a href="ward01/privacy/">Ward 01</a></div>
+  </details>
+  <a href="mailto:zaki_us94@hotmail.com">Contact us <svg aria-hidden="true"><use href="#out"/></svg></a>
+</footer>
 </body></html>

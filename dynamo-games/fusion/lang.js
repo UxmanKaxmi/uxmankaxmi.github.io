@@ -5,7 +5,9 @@ const translations = {
     intro: 'Sigue el movimiento del átomo. Toca justo antes de que cruce tu trayectoria para disparar.',
     store: 'Descargar Fusion.io', how: 'Cómo jugar',
     availability: 'Disponible para iPhone, iPad y Android.',
-    preview: 'Próxima actualización', ahead: 'Un vistazo a Fusion.io',
+    language: 'Idioma',
+    androidGuide: 'Prueba el reto diario de cinco tiros gratis. Complétalo en tres días distintos para desbloquear a Sol. Solo las puntuaciones de Arcade cuentan para los récords de la web.',
+    appleGuide: 'Un fallo termina la partida. Acumula 100 fusiones para desbloquear el átomo morado. Consulta tu racha en Game Center.',
     shot: 'Apunta al centro', shotText: 'Cada acierto suma un punto. Da en el centro dorado para lograr un tiro perfecto y encadena aciertos.',
     five: 'Acierta cinco veces seguidas', fiveText: 'Prueba una ruta nueva cada día. Si fallas, puedes repetir el reto diario tantas veces como quieras.',
     atom: 'Elige tu átomo', atomText: 'Consigue 25 tiros perfectos para desbloquear a Prisma. Supera el reto diario en tres días distintos para obtener a Sol.',
@@ -22,7 +24,9 @@ const translations = {
     intro: 'راقب حركة الذرة. اضغط قبل أن تعبر مسارك بلحظة لتطلق ذرتك.',
     store: 'تنزيل Fusion.io', how: 'طريقة اللعب',
     availability: 'متاحة على آيفون وآيباد وأجهزة أندرويد.',
-    preview: 'نظرة على التحديث القادم', ahead: 'اكتشف جديد Fusion.io',
+    language: 'اللغة',
+    androidGuide: 'جرّب التحدي اليومي مجانًا بخمس تسديدات. أكمله في ثلاثة أيام مختلفة لفتح ذرة شمس. تُحتسب نتائج أركيد فقط ضمن الأرقام القياسية على الموقع.',
+    appleGuide: 'تنتهي الجولة عند أول إخفاق. اجمع ١٠٠ اندماج لفتح الذرة البنفسجية. راجع سلسلة إصاباتك في Game Center.',
     shot: 'صوّب نحو المركز', shotText: 'تحصل على نقطة لكل إصابة. أصب المركز الذهبي لتحقق إصابة مثالية وواصل سلسلة إصاباتك.',
     five: 'حقق خمس إصابات متتالية', fiveText: 'جرّب مسارًا جديدًا كل يوم. إذا أخطأت، يمكنك إعادة التحدي اليومي كما تشاء.',
     atom: 'اختر ذرتك', atomText: 'حقق ٢٥ إصابة مثالية لفتح ذرة المنشور. أكمل التحدي اليومي في ثلاثة أيام مختلفة لفتح ذرة شمس.',
@@ -45,6 +49,7 @@ selector.addEventListener('change', () => {
   location.assign(url)
 })
 if (lang !== 'en') {
+  selector.setAttribute('aria-label', translations[lang].language)
   document.documentElement.lang = lang
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
   document.querySelectorAll('[data-i]').forEach(el => { el.textContent = translations[lang][el.dataset.i] })

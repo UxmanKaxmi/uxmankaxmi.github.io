@@ -4,30 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fusion.io • One-tap arcade game by Dynamo Games</title>
-<meta name="description" content="Play a round of Fusion.io in your browser, watch the gameplay trailer and get the game for iPhone, iPad or Android.">
+<meta name="description" content="Play the Orbit demo in your browser. Tap to catch gold sparks as they circle Azure and Ember.">
 <link rel="canonical" href="https://uxmankaxmi.github.io/dynamo-games/fusion/">
 <meta property="og:title" content="Fusion.io • One tap. Perfect timing.">
-<meta property="og:description" content="Can you hit the moving atom? Try a shot and watch the gameplay trailer.">
+<meta property="og:description" content="Try the Orbit demo. Catch a spark over Azure, then try a double over Ember.">
 <meta property="og:image" content="https://uxmankaxmi.github.io/dynamo-games/fusion/assets/orbit.png">
 <meta property="og:url" content="https://uxmankaxmi.github.io/dynamo-games/fusion/">
 <meta name="theme-color" content="#04060b">
 <link rel="icon" href="assets/eclipse.png">
 <link rel="preload" as="font" href="assets/manrope.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="space.css">
-<link rel="stylesheet" href="home.css">
-<link rel="stylesheet" href="records.css">
+<link rel="stylesheet" href="home.css?v=orbit1">
+<link rel="stylesheet" href="records.css?v=orbit1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Fusion.io","genre":"Arcade","gamePlatform":["iOS","Android"],"url":"https://uxmankaxmi.github.io/dynamo-games/fusion/","publisher":{"@type":"Organization","name":"Dynamo Games"},"installUrl":"https://uxmankaxmi.github.io/dynamo-games/fusion/download","image":"https://uxmankaxmi.github.io/dynamo-games/fusion/assets/orbit.png"}</script>
-<script src="home.js" defer></script>
-<script src="records.js" defer></script>
-<script src="space.js" defer></script>
-<script src="trailer.js" defer></script>
-<script src="practice.js" defer></script>
+<script src="home.js?v=orbit1" defer></script>
+<script src="records.js?v=orbit1" defer></script>
+
+<script src="trailer.js?v=orbit1" defer></script>
+<link rel="stylesheet" href="orbit-demo.css?v=orbit1">
+<script src="orbit-run.js?v=orbit1" defer></script>
+<script src="practice.js?v=orbit1" defer></script>
+<link rel="stylesheet" href="rewards.css?v=orbit1">
+<script src="rewards.js?v=orbit1" defer></script>
 </head>
 <body>
 <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="triangle" viewBox="0 0 24 24"><path d="M6 4.7a1.3 1.3 0 0 1 2-1l12 7.17a1.3 1.3 0 0 1 0 2.26L8 20.3a1.3 1.3 0 0 1-2-1Z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
   <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="arcade" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol>
 </svg>
 <div class="sky">
@@ -36,6 +41,7 @@
     <nav>
       <a href="#play" data-t="how">How to play</a>
       <a href="#atoms" data-t="atoms">Atoms</a>
+      <a href="#rewards" data-reward="link">Rewards</a>
       <a href="#records" data-record="nav">Records</a>
       <a href="#faq" data-t="faq">FAQ</a>
       <a href="support/" data-local data-t="help">Support</a>
@@ -52,12 +58,12 @@
   </header>
   <main class="wrap hero">
     <div class="intro">
-      <div class="overline"><span data-t="by">A Dynamo Games original</span></div>
+      <div class="overline"><span data-t="by">Fusion.io · Orbit preview</span></div>
       <h1><span data-t="tap">One tap.</span> <em data-t="timing">Perfect timing.</em></h1>
-      <p class="lead" data-t="intro">Watch the atom. Launch your shot just before it crosses your path. How long can you keep the streak alive?</p>
+      <p class="lead" data-t="intro">Tap when a gold spark reaches the gate. Try your first catch on Azure, then catch two at once on Ember.</p>
       <div class="buttons">
-        <button class="primary" data-demo hidden><svg aria-hidden="true"><use href="#aim"/></svg><span data-t="try">Try a shot</span></button>
-        <a class="watch" href="assets/gameplay-en.mp4" data-movie aria-haspopup="dialog"><svg aria-hidden="true"><use href="#triangle"/></svg><span data-t="watch">Watch trailer</span></a>
+        <button class="primary" data-demo aria-haspopup="dialog" aria-controls="practice" hidden><svg aria-hidden="true"><use href="#triangle"/></svg><span data-t="try">Play Orbit</span></button>
+        <a class="watch" href="assets/gameplay-en.mp4" data-movie aria-haspopup="dialog"><svg aria-hidden="true"><use href="#arcade"/></svg><span data-t="watch">Arcade trailer</span></a>
       </div>
       <div class="platforms" dir="ltr">
         <a href="https://apps.apple.com/app/apple-store/id1440195366?pt=119391171&amp;ct=fusion_web&amp;mt=8"><svg viewBox="0 0 32 36" aria-hidden="true"><path id="apple-mark" fill="currentColor" d="M24 0c.3 3-2.5 8.1-7.5 8.1C16 4.7 19.7.5 24 0ZM28.6 11.9c-6.4 4.2-4.8 11.4 1.4 13.9-1.3 3.9-4.9 9.7-8 9.7-2.7 0-3.4-1.7-6.4-1.7-2.8 0-4 1.7-6.2 1.7C5.4 35.5 0 26.4 0 19.6 0 13 4.4 8.7 9.4 8.7c2.3 0 4.3 1.6 6.4 1.6 2 0 4-1.8 7-1.8 1.6 0 4.3.6 5.8 3.4Z"/></svg> App Store</a>
@@ -65,38 +71,37 @@
       </div>
     </div>
     <div class="orbit" aria-hidden="true">
-      <img src="assets/core.webp" alt="" fetchpriority="high" width="1254" height="1254">
-      <canvas width="1000" height="1000"></canvas>
+      <img src="assets/azure.png" alt="" fetchpriority="high" width="1254" height="1254">
+
     </div>
     <a class="explore" href="#play" aria-label="How to play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8 8 8-8"/></svg></a>
-    <button class="motion" aria-label="Pause animation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
   </main>
 </div>
 
-<section class="tour wrap" id="play">
+<section class="tour wrap" id="play" aria-labelledby="play-title">
   <div class="guide">
-    <div class="overline" data-t="preview">Next update preview</div>
-    <h2 data-t="how">How to play</h2>
+    <div class="overline" data-t="orbit">Orbit · In development</div>
+    <h2 id="play-title" data-t="how">How to play</h2>
     <div id="steps">
       <button aria-pressed="true" aria-controls="screens">
-        <span class="number">01</span><span><strong data-t="fire">Time your shot</strong>
-        <span data-t="fireText">Tap anywhere to shoot straight up. Fire a little early so your shot meets the moving atom.</span></span>
+        <span class="number">01</span><span><strong data-t="spark">Catch your first spark</strong>
+        <span data-t="sparkText">Tap anywhere when the gold spark enters the gate. Catch all three sparks to clear Level 1.</span></span>
       </button>
       <button aria-pressed="false" aria-controls="screens">
-        <span class="number">02</span><span><strong data-t="daily">Land five in a row</strong>
-        <span data-t="dailyText">The daily challenge gives you a new route each day. Miss a shot? Retry for free as often as you like.</span></span>
+        <span class="number">02</span><span><strong data-t="double">Catch two with one tap</strong>
+        <span data-t="doubleText">On levels with two rings, wait for both gates to glow. Tap once to catch both sparks.</span></span>
       </button>
       <button aria-pressed="false" aria-controls="screens">
-        <span class="number">03</span><span><strong data-t="unlock">Unlock new atoms</strong>
-        <span data-t="unlockText">Hit the gold center to score a perfect shot. Three perfect shots earn Trinity. Get 25 to unlock Prism.</span></span>
+        <span class="number">03</span><span><strong data-t="planet">Unlock your first planet</strong>
+        <span data-t="planetText">Clear the first six levels to unlock Azure. On the map, tap “Show on Home” to make Azure your home planet.</span></span>
       </button>
     </div>
   </div>
-  <div class="stage" id="screens">
+  <div class="stage" id="screens" aria-live="polite" aria-atomic="true">
     <div class="phone">
-      <img width="474" height="842" src="assets/en-01-shot.jpg" alt="Launching a shot" data-shot="01-shot" loading="lazy">
-      <img width="474" height="842" src="assets/en-03-daily.jpg" alt="Daily challenge" data-shot="03-daily" loading="lazy" hidden>
-      <img width="474" height="842" src="assets/en-05-prism.jpg" alt="Prism in the atom collection" data-shot="05-prism" loading="lazy" hidden>
+      <img width="1080" height="1920" src="assets/en-01-gate.png" alt="A gold spark in the glowing gate below the blue planet in Level 1." data-shot="01-gate.png" loading="lazy">
+      <img width="1080" height="1920" src="assets/en-02-double.png" alt="Two gold sparks line up in the glowing gates on both rings in Level 7." data-shot="02-double.png" loading="lazy" hidden>
+      <img width="1080" height="1920" src="assets/en-03-azure.png" alt="The Azure map with six completed levels and the Show on Home button." data-shot="03-azure.png" loading="lazy" hidden>
     </div>
   </div>
 </section>
@@ -107,7 +112,29 @@
     <h2 data-t="choose">Pick your atom</h2>
     <div class="rack"></div>
     <div aria-live="polite" class="spec"><h3></h3><p></p></div>
-    <button class="primary" data-demo hidden><svg aria-hidden="true"><use href="#aim"/></svg><span data-t="try">Try a shot</span></button>
+    <button class="primary" data-demo aria-haspopup="dialog" aria-controls="practice" hidden><svg aria-hidden="true"><use href="#triangle"/></svg><span data-t="try">Play Orbit</span></button>
+  </div>
+</section>
+
+<section id="rewards" aria-labelledby="rewards-title" hidden>
+  <div class="wrap reward-layout">
+    <div class="reward-copy">
+      <div class="overline" data-reward="label"></div>
+      <h2 id="rewards-title" data-reward="title"></h2>
+      <p class="reward-intro" data-reward="intro"></p>
+      <ul class="reward-items"></ul>
+      <p class="reward-tip" data-reward="tip"></p>
+    </div>
+    <figure class="reward-gallery">
+      <div class="stage">
+        <div class="phone" id="reward-screens"></div>
+      </div>
+      <figcaption>
+        <button type="button" aria-controls="reward-screens"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button>
+        <span aria-live="polite" aria-atomic="true"></span>
+        <button type="button" aria-controls="reward-screens"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
@@ -148,14 +175,14 @@
         <h3><svg viewBox="0 0 30 24" aria-hidden="true"><path stroke-width="2" d="m6 2 4 6m14-6-4 6"/>
           <path fill="currentColor" stroke="none" d="M1 21a14 14 0 0 1 28 0Z"/>
           <circle fill="#070b11" stroke="none" cx="8.6" cy="15" r="1.5"/><circle fill="#070b11" stroke="none" cx="21.4" cy="15" r="1.5"/></svg>Android</h3>
-        <bdi hidden></bdi><p data-record="waiting">Awaiting first score</p><small hidden></small>
+        <bdi hidden></bdi><p data-record="waiting">Waiting for the first reported score</p><small hidden></small>
       </div>
       <div class="record" id="ios">
         <h3><svg viewBox="0 0 32 36" aria-hidden="true"><use href="#apple-mark"/></svg>iOS</h3>
-        <bdi hidden></bdi><p data-record="waiting">Awaiting first score</p><small hidden></small>
+        <bdi hidden></bdi><p data-record="iosOnly">Version 6 uses Game Center only</p><small hidden></small>
       </div>
     </div>
-    <p class="record-status" role="status" data-record="pending">Scoring opens with a future game update.</p>
+    <p class="record-status" role="status" data-record="pending">Arcade scores from Android count toward World Records.</p>
     <p class="record-note"><span data-record="note">We show the highest Arcade scores and estimated player counts from Gameplay reports. Only runs with at least one hit count. The in-game leaderboards are separate.</span> <a href="privacy/#world-records" data-record="privacy">How it works</a></p>
   </div>
 </section>
@@ -164,9 +191,9 @@
   <div><div class="overline" data-t="help">Support</div><h2 data-t="questions">Common questions</h2>
   <a href="support/" data-local class="text-link"><span data-t="support">Get help</span> <span aria-hidden="true">↗</span></a></div>
   <div class="answers">
-    <details><summary data-t="q1">How do I get a perfect shot?</summary><p data-t="a1">Aim for the gold center of the moving atom. The glowing particles around it don’t count. Try a few shots here to get a feel for the delay.</p></details>
-    <details><summary data-t="q2">Does my choice of atom matter?</summary><p data-t="a2">All six atoms have the same speed and hit area. Pick the one with your favorite trail.</p></details>
-    <details><summary data-t="q3">Does this demo count toward my score?</summary><p data-t="a3">The demo is for practice. Scores and unlocks stay in the mobile game. The trailer shows the upcoming update, so your version may look different.</p></details>
+    <details><summary data-t="q1">How do I get a perfect hit in Orbit?</summary><p data-t="a1">Tap when the spark is in the center of the glowing gate. A perfect hit adds a bonus point to your combo.</p></details>
+    <details><summary data-t="q2">Does my choice of atom matter?</summary><p data-t="a2">On Android, all six atoms have the same speed and hit area. In Fusion 6 on iOS, choose the original white atom, unlock purple or buy red.</p></details>
+    <details><summary data-t="q3">Does this demo count toward my score?</summary><p data-t="a3">The Orbit demo includes Levels 1 and 7. Your scores, lives and unlocks in the mobile game stay the same.</p></details>
   </div>
 </section>
 
@@ -175,7 +202,7 @@
   <a class="primary" href="go/?from=site" data-local><svg aria-hidden="true"><use href="#down"/></svg><span data-t="get">Download Fusion.io</span></a>
 </section>
 <footer class="wrap">
-  <a dir="ltr" href="https://uxmankaxmi.github.io/dynamo-games/">© Dynamo Games</a>
+  <a dir="ltr" href="../">© Dynamo Games</a>
   <a href="support/" data-local data-t="help">Support</a>
   <a href="#records" data-record="title">World Records</a>
   <a href="privacy/" data-t="privacy">Privacy &amp; deletion</a>
@@ -183,17 +210,35 @@
 <dialog id="cinema" aria-label="Gameplay trailer">
   <form method="dialog"><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
   <video playsinline controls preload="none"></video>
-  <p data-t="preview">Next update preview</p>
+  <p data-t="preview">Arcade gameplay on Android</p>
 </dialog>
-<dialog id="practice" aria-label="Try a shot">
-  <form method="dialog"><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
-  <div class="scorebar"><span><span data-t="streak">Streak</span> <b id="streak">0</b></span><span><span data-t="best">Best</span> <b id="best">0</b></span></div>
-  <button id="launch" autofocus>
-    <canvas width="640" height="800" aria-hidden="true"></canvas>
-    <span id="signal" role="status"></span>
-    <span class="prompt" data-t="shoot">Tap to shoot</span>
+<dialog id="practice" aria-label="Play Orbit">
+  <div class="orbit-controls">
+    <button id="hold" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+    <div class="stages" role="group">
+      <button data-level="1" aria-pressed="true"></button>
+      <button data-level="7" aria-pressed="false"></button>
+    </div>
+    <form method="dialog"><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
+  </div>
+  <button id="launch" autofocus type="button" aria-describedby="mission">
+    <canvas width="960" height="1440" aria-hidden="true"></canvas>
+    <span class="orbit-hud"><span class="count" dir="ltr"><i aria-hidden="true">✦</i> <b id="progress"></b></span>
+    <span class="hearts" dir="ltr"><i>♥</i><i>♥</i><i>♥</i></span></span>
+    <span id="hit-text" aria-hidden="true"></span>
+    <span id="cue"></span><span id="mission"></span>
   </button>
-  <a href="go/?from=site" class="text-link" data-local data-t="get">Download Fusion.io</a>
+  <div id="decision" hidden>
+    <div class="recap">
+      <div id="result-caption"></div><h2 id="result-title"></h2>
+      <div id="stars" dir="ltr" aria-hidden="true"></div>
+      <div id="result-stats"></div>
+      <button id="proceed" class="primary"></button>
+      <button id="retry"></button>
+      <a class="text-link" href="go/?from=site" data-local data-t="get">Download Fusion.io</a>
+    </div>
+  </div>
+  <span class="screen-reader" role="status" aria-atomic="true" id="play-status"></span>
 </dialog>
 </body>
 </html>

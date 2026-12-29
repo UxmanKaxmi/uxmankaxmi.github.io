@@ -6,35 +6,37 @@
   const copy = {
     es: {
       how: 'Cómo jugar', atoms: 'Átomos', faq: 'Preguntas', help: 'Ayuda', download: 'Descargar',
-      by: 'Un juego de Dynamo Games', tap: 'Un toque.', timing: 'El momento justo.',
-      intro: 'Observa el átomo. Dispara justo antes de que cruce tu trayectoria. ¿Cuánto durará tu racha?',
-      try: 'Probar un tiro', watch: 'Ver tráiler', preview: 'Avance de la próxima actualización',
-      fire: 'Calcula el momento', fireText: 'Toca para disparar hacia arriba. Adelántate un poco para que tu tiro alcance al átomo en movimiento.',
-      daily: 'Acierta cinco veces seguidas', dailyText: 'El reto diario te propone un recorrido nuevo cada día. Si fallas, vuelve a intentarlo gratis tantas veces como quieras.',
-      unlock: 'Desbloquea nuevos átomos', unlockText: 'Da en el centro dorado para lograr un tiro perfecto. Con tres tiros perfectos consigues a Trío y con 25, a Prisma.',
+      by: "Fusion.io · Avance de Orbit", tap: 'Un toque.', timing: 'El momento justo.',
+      intro: "Toca cuando la chispa dorada llegue a la zona. Atrapa la primera en Azur y prueba a capturar dos a la vez en Brasa.",
+      try: "Jugar a Orbit", watch: "Tráiler de Arcade", preview: "Modo Arcade en Android",
+      orbit: 'Orbit · En desarrollo',
+      spark: 'Atrapa tu primera chispa', sparkText: 'Toca la pantalla cuando la chispa dorada entre en la zona. Atrapa las tres chispas para superar el nivel 1.',
+      double: 'Atrapa dos con un toque', doubleText: 'En los niveles con dos órbitas, espera a que brillen las dos zonas. Un solo toque atrapa ambas chispas.',
+      planet: 'Desbloquea tu primer planeta', planetText: 'Supera los seis primeros niveles para desbloquear Azur. En el mapa, toca «Mostrar en Inicio» para verlo en la pantalla de inicio.',
       choose: 'Elige tu átomo', collection: 'La colección', questions: 'Preguntas frecuentes', support: 'Pedir ayuda',
-      q1: '¿Cómo consigo un tiro perfecto?', a1: 'Apunta al centro dorado del átomo en movimiento. Las partículas que lo rodean no cuentan. Practica aquí para calcular cuánto tarda en llegar el tiro.',
-      q2: '¿Qué cambia al elegir otro átomo?', a2: 'Los seis átomos tienen la misma velocidad y zona de impacto. Elige el que tenga tu estela favorita.',
-      q3: '¿La demo cuenta para mi puntuación?', a3: 'La demo es para practicar. Las puntuaciones y los desbloqueos se consiguen en el juego para móviles. El tráiler muestra la próxima actualización, así que tu versión puede verse diferente.',
+      q1: "¿Cómo consigo un acierto perfecto en Orbit?", a1: "Toca cuando la chispa esté en el centro de la zona iluminada. Un acierto perfecto suma un punto extra al combo.",
+      q2: '¿Qué cambia al elegir otro átomo?', a2: 'En Android, los seis átomos tienen la misma velocidad y zona de impacto. En Fusion 6 para iOS, empieza con el blanco, desbloquea el morado o compra el rojo.',
+      q3: '¿La demo cuenta para mi puntuación?', a3: "La demo de Orbit incluye los niveles 1 y 7. No afecta a tus puntuaciones, vidas ni desbloqueos en el móvil.",
       again: '¿Otro disparo?', get: 'Descargar Fusion.io', privacy: 'Privacidad y eliminación de datos',
-      best: 'Récord', streak: 'Racha', shoot: 'Toca para disparar', language: 'Idioma', close: 'Cerrar',
-      shots: ['Lanzamiento de un átomo','Reto diario','Prisma en la colección de átomos']
+      language: 'Idioma', close: 'Cerrar',
+      shots: ["Una chispa dorada en la zona iluminada bajo el planeta azul del nivel 1.", "Dos chispas alineadas en las zonas iluminadas de las dos órbitas en el nivel 7.", "El mapa de Azur con seis niveles superados y el botón Mostrar en Inicio."]
     },
     ar: {
       how: 'طريقة اللعب', atoms: 'الذرات', faq: 'الأسئلة', help: 'الدعم', download: 'تنزيل',
-      by: 'لعبة من Dynamo Games', tap: 'لمسة واحدة.', timing: 'في الوقت المناسب.',
-      intro: 'راقب الذرة. أطلق ذرتك قبل أن يعبر الهدف مسارك بلحظة. كم إصابة متتالية يمكنك تحقيقها؟',
-      try: 'جرّب تسديدة', watch: 'شاهد العرض', preview: 'نظرة على التحديث القادم',
-      fire: 'اختر لحظة الإطلاق', fireText: 'اضغط في أي مكان لتطلق ذرتك إلى الأعلى. أطلقها مبكرًا قليلًا لتصيب الهدف المتحرك.',
-      daily: 'حقق خمس إصابات متتالية', dailyText: 'ينتظرك مسار جديد في التحدي اليومي كل يوم. أخطأت الهدف؟ أعد المحاولة مجانًا كما تشاء.',
-      unlock: 'افتح ذرات جديدة', unlockText: 'أصب المركز الذهبي لتحقق إصابة مثالية. افتح ذرة ثلاثية بثلاث إصابات مثالية وذرة منشور بـ٢٥ إصابة مثالية.',
-      choose: 'اختر ذرتك', collection: 'المجموعة', questions: 'أسئلة شائعة', support: 'اطلب المساعدة',
-      q1: 'كيف أحقق إصابة مثالية؟', a1: 'صوّب نحو المركز الذهبي للذرة المتحركة. الجسيمات المضيئة حولها لا تُحسب. جرّب بضع تسديدات هنا لتعرف كم تستغرق ذرتك للوصول إلى الهدف.',
-      q2: 'هل يؤثر اختيار الذرة على اللعب؟', a2: 'السرعة ومساحة الإصابة متساويتان لجميع الذرات الست. اختر الذرة التي يعجبك أثرها.',
-      q3: 'هل تُضاف نقاط التجربة إلى رصيدي؟', a3: 'هذه التجربة للتدريب فقط. يمكنك تسجيل النقاط وفتح الذرات في لعبة الهاتف. يعرض الفيديو التحديث القادم، لذلك قد تبدو نسختك مختلفة.',
+      by: "Fusion.io · معاينة Orbit", tap: 'لمسة واحدة.', timing: 'في الوقت المناسب.',
+      intro: "اضغط عندما تصل الشرارة الذهبية إلى البوابة. التقط شرارتك الأولى حول أزور ثم جرّب التقاط شرارتين معًا.",
+      try: "جرّب Orbit", watch: "فيديو الأركيد", preview: "اللعب في نمط الأركيد على أندرويد",
+      orbit: 'Orbit · قيد التطوير',
+      spark: 'التقط شرارتك الأولى', sparkText: 'اضغط في أي مكان عندما تدخل الشرارة الذهبية البوابة. التقط الشرارات الثلاث لإكمال المستوى الأول.',
+      double: 'التقط شرارتين بضغطة واحدة', doubleText: 'في المستويات ذات المدارين، انتظر حتى تضيء البوابتان معًا. اضغط مرة واحدة لالتقاط الشرارتين.',
+      planet: 'افتح كوكبك الأول', planetText: 'أكمل المستويات الستة الأولى لفتح كوكب أزور. اضغط على «اعرضه في الرئيسية» في الخريطة ليظهر على الشاشة الرئيسية.',
+      choose: 'اختر ذرتك', collection: 'مجموعة الذرات', questions: 'أسئلة شائعة', support: 'اطلب المساعدة',
+      q1: "كيف أحقق إصابة مثالية في Orbit؟", a1: "اضغط عندما تتوسط الشرارة البوابة المضيئة. تضيف الإصابة المثالية نقطة إضافية إلى سلسلتك.",
+      q2: 'هل يؤثر اختيار الذرة على اللعب؟', a2: 'على أندرويد، تتساوى الذرات الست في السرعة ومساحة الإصابة. في الإصدار ٦ على آيفون وآيباد، ابدأ بالذرة البيضاء وافتح البنفسجية أو اشترِ الحمراء.',
+      q3: 'هل تُضاف نقاط التجربة إلى رصيدي؟', a3: "تشمل تجربة Orbit المستويين الأول والسابع. لا تتغير نتائجك أو محاولاتك أو مكافآتك في لعبة الهاتف.",
       again: 'محاولة أخرى؟', get: 'تنزيل Fusion.io', privacy: 'الخصوصية وحذف البيانات',
-      best: 'الأفضل', streak: 'السلسلة', shoot: 'اضغط للإطلاق', language: 'اللغة', close: 'إغلاق',
-      shots: ['إطلاق الذرة','التحدي اليومي','ذرة منشور في المجموعة']
+      language: 'اللغة', close: 'إغلاق',
+      shots: ["شرارة ذهبية داخل البوابة المضيئة أسفل الكوكب الأزرق في المستوى الأول.", "شرارتان في البوابتين المضيئتين على المدارين في المستوى السابع.", "خريطة أزور بعد إكمال المستويات الستة مع زر «اعرضه في الرئيسية»."]
     }
   }[lang]
   const $ = selector => document.querySelector(selector)
@@ -53,7 +55,7 @@
     document.querySelectorAll('[data-t]').forEach(el => el.textContent = copy[el.dataset.t])
     document.querySelectorAll('.close').forEach(el => el.setAttribute('aria-label',copy.close))
     document.querySelectorAll('[data-shot]').forEach((el, i) => {
-      el.src = 'assets/' + lang + '-' + el.dataset.shot + '.jpg'
+      el.src = 'assets/' + lang + '-' + el.dataset.shot
       el.alt = copy.shots[i]
     })
     $('.explore').setAttribute('aria-label',copy.how)
