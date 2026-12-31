@@ -1,0 +1,43 @@
+* { box-sizing: border-box }
+html { color-scheme: dark; scroll-padding-top: 1.5rem }
+body { margin: 0; background: #080a10; color: #e1e5f0; font: 1.04rem/1.67 system-ui,sans-serif }
+main { width: min(100%, 47rem); margin: auto; padding: 2.4rem clamp(1.2rem,5vw,2rem) 5rem; overflow-wrap: anywhere }
+header { padding-bottom: 1.6rem }
+.brand { display: flex; align-items: center; gap: .8rem; letter-spacing: .19em; font-weight: 700; font-size: .8rem; color: #ffe5ae }
+.brand svg { width: 2.75rem; height: auto }
+nav { display: flex; gap: 0 1.25rem; flex-wrap: wrap; font-size: .94rem }
+nav a { display: flex; align-items: center; min-height: 44px }
+.languages { margin-block: .95rem 1.6rem; border-block: 1px solid #313440; padding-block: .25rem; gap: 0 clamp(.9rem,3vw,1.5rem) }
+.languages a { color: #c3cbdd; text-decoration: none }
+.languages a[aria-current], .languages a:hover { color: #ffdc9e; text-decoration: underline; text-underline-offset: .42em }
+.languages a[aria-current] { font-weight: 700 }
+h1,h2,h3 { text-wrap: balance; letter-spacing: -.03em; line-height: 1.18; color: white }
+h1 { font-size: clamp(2.05rem,6vw,3.2rem); margin: .2em 0 .32em }
+h2 { font-size: clamp(1.45rem,4vw,1.8rem); margin: 0 }
+h3 { font-size: 1.2rem; margin: 1.55em 0 .4em; color: #ffe5ae }
+h3+p { margin-top: 0 }
+small,footer { color: #b8bdcd }
+a { color: #ffdc9e; text-underline-offset: .19em }
+a:focus-visible { outline: 2px solid white; outline-offset: 3px }
+section { border-top: 1px solid #313440; padding: 1.85rem 0 1rem }
+section:target h2, h3:target, p:target strong:first-child { color: #ffdc9e }
+#measurement { border-top-color: #e7b976 }
+footer { padding-top: 1.5rem; border-top: 1px solid #313440 }
+li+li { margin-top: .7em }
+ol,ul { padding-inline-start: 1.35em }
+strong { color: #fff }
+:lang(ar) { letter-spacing: normal; font-family: "Geeza Pro", "Noto Sans Arabic", Tahoma, Arial, sans-serif }
+.languages a:lang(ar) { font-size: 1.12rem }
+html[dir=rtl] body { font-size: 1.13rem; line-height: 1.85 }
+html[dir=rtl] :is(h1,h2,h3) { line-height: 1.45 }
+html[dir=rtl] .brand { justify-content: flex-end }
+@media (max-width: 32rem) {
+  main { padding-top: 1.2rem }
+  .languages { margin-block: .8rem 1.3rem; font-size: .91rem }
+  .languages a { flex: 1 0 24%; justify-content: center }
+  .languages a:nth-child(n+4) { flex-basis: 43% }
+  header { padding-bottom: 1.1rem }
+  header small { display: block; text-wrap: balance }
+  header nav:not(.languages) { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .25rem .9rem; line-height: 1.35 }
+  section { padding-top: 1.45rem }
+}
