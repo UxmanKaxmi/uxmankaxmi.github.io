@@ -1,0 +1,26 @@
+.languages { display:flex; flex-wrap:wrap; gap:0 1.25rem; align-items:center; justify-content:flex-start; border-block:1px solid currentColor; border-color:color-mix(in srgb,currentColor 22%,transparent); padding-block:.35rem; margin-block:1rem 1.4rem; font: .95rem/1.4 system-ui,sans-serif }
+.languages a { min-height:44px; display:flex; align-items:center; font-weight:500; text-decoration:none }
+.languages a[aria-current], .languages a:hover { text-decoration:underline; text-underline-offset:.36em; font-weight:750 }
+.languages a:lang(ar) { font-size:1.12rem }
+main #apple-installs { scroll-margin-top:0 }
+main #apple-installs { margin:1.5rem 0; border-block:1px solid var(--line,#c2d4c8); padding:1.4rem 0 }
+main #apple-installs h2 { margin:0 0 .65em; color:var(--mint,#163e30); line-height:1.25 }
+main #apple-installs p { margin:.7em 0 0 }
+main #apple-installs p:last-child { margin-bottom:0 }
+main h1 { text-wrap:balance; letter-spacing:-.03em; line-height:1.14 }
+main h2 { text-wrap:balance }
+html[dir=rtl] main ul { padding:0; padding-inline-start:1.25em }
+html[dir=rtl] main aside { border-left:none; border-inline-start:3px solid var(--mint,#c2d4c8) }
+:lang(ar) { font-family:"Geeza Pro","Noto Sans Arabic",Tahoma,Arial,sans-serif }
+html[dir=rtl] main { font-size:1.13rem; line-height:1.87 }
+html[dir=rtl] main :is(h1,h2,h3,#apple-title) { letter-spacing:normal; line-height:1.42; font-family:"Geeza Pro","Noto Sans Arabic",Tahoma,Arial,sans-serif }
+.mast,.foot { flex-wrap:wrap; height:auto; padding-block:1rem }
+.mast nav { flex-wrap:wrap }
+@media(max-width:36rem) {
+  .languages { gap:0 .65rem; font-size:.9rem }
+  .languages a { justify-content:center; flex:1 0 24% }
+  .languages a:nth-child(n+4) { flex-basis:43% }
+  .mast nav { width:100%; gap:.5rem; justify-content:space-between }
+  .mast nav a { min-height:44px; display:flex; align-items:center }
+  .mast { gap:0; padding-bottom:0 }
+}
